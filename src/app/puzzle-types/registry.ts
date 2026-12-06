@@ -1,5 +1,6 @@
 import type { Difficulty } from "../../shared/difficulty";
 import { puzzleIdOf, type PuzzleBase } from "../../shared/puzzle";
+import type { BurrowPuzzle } from "./burrow/puzzle";
 import type { ColourBinaryPuzzle } from "./colour-binary/puzzle";
 import type { GuzzlePuzzle } from "./guzzle/puzzle";
 import type { LaticsPuzzle } from "./latics/puzzle";
@@ -21,6 +22,7 @@ export type PuzzleMap = {
   numpuz: NumpuzPuzzle;
   orbital: OrbitalPuzzle;
   tilt: TiltPuzzle;
+  burrow: BurrowPuzzle;
 };
 
 export type PuzzleType = keyof PuzzleMap;
@@ -64,6 +66,13 @@ export const puzzleTypes: { [Type in PuzzleType]: PuzzleTypeEntry<PuzzleMap[Type
     generator: () => import("./orbital/generator"),
   },
   tilt: { added: "2026-11-07", author: "skardela", generator: () => import("./tilt/generator") },
+  // The home page shows the cards in the order of this list. A new puzzle type goes at the end,
+  // so the earlier cards and the first card of the stats page do not change.
+  burrow: {
+    added: "2026-12-06",
+    author: "skardela",
+    generator: () => import("./burrow/generator"),
+  },
 };
 
 // This guard keeps the app safe when a string is not a known puzzle type, for example in a URL.

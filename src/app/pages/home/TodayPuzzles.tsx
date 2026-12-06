@@ -12,10 +12,11 @@ import { PuzzleIcon } from "./PuzzleIcon";
 const words = text.home.today;
 
 // A puzzle type is new for two weeks after the date when it came to the site.
+// Before that date, the puzzle type was not on the site, thus it is not new.
 const newDays = 14;
 
 function isNew(card: TodayCard, today: string): boolean {
-  return addDays(card.added, newDays) > today;
+  return card.added <= today && addDays(card.added, newDays) > today;
 }
 
 // One card for each puzzle type: the icon, the name, the details, the summary and a link to each level.
