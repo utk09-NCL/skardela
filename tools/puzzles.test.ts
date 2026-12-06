@@ -3,6 +3,9 @@
 import { describe, expect, it } from "vitest";
 import burrowExample from "../src/app/puzzle-types/burrow/examples/burrow-0000.json";
 import { findPuzzleProblems as findBurrowProblems } from "../src/app/puzzle-types/burrow/puzzle";
+import cascadeExample from "../src/app/puzzle-types/cascade/examples/cascade-0000.json";
+import { findPuzzleProblems as findCascadeProblems } from "../src/app/puzzle-types/cascade/puzzle";
+import { findSolutionProblems as findCascadeSolutionProblems } from "../src/app/puzzle-types/cascade/solver";
 import colourBinaryExample from "../src/app/puzzle-types/colour-binary/examples/colour-binary-0000.json";
 import { findPuzzleProblems as findColourBinaryProblems } from "../src/app/puzzle-types/colour-binary/puzzle";
 import { obeysRules } from "../src/app/puzzle-types/colour-binary/rules-check";
@@ -42,6 +45,15 @@ const checks: {
   [Type in PuzzleType]: { example: unknown; findProblems: (puzzle: PuzzleMap[Type]) => string[] };
 } = {
   burrow: { example: burrowExample, findProblems: findBurrowProblems },
+  cascade: {
+    example: cascadeExample,
+    // A cascade puzzle must also have one solution, and the start setting must not be correct.
+    // The search needs valid data, thus it runs only when the data has no problems.
+    findProblems: (puzzle) => {
+      const problems = findCascadeProblems(puzzle);
+      return problems.length > 0 ? problems : findCascadeSolutionProblems(puzzle);
+    },
+  },
   "colour-binary": {
     example: colourBinaryExample,
     // A colour-binary puzzle must also have exactly one answer, and the answer must obey the rules.

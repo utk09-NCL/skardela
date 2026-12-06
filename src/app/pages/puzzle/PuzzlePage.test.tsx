@@ -288,4 +288,11 @@ describe("puzzle page rules", () => {
     const key = await screen.findByRole("list", { name: page.keyLabel });
     expect(key.querySelector('[data-fill="mole"] > span')).not.toBeNull();
   });
+
+  // The key of Cascade draws the lock as on a locked switch, not an emoji.
+  it("shows the lock drawing in the key of cascade", async () => {
+    renderAt("/puzzles/cascade-easy-1");
+    const key = await screen.findByRole("list", { name: page.keyLabel });
+    expect(key.querySelector('[data-fill="lock"] > span')).not.toBeNull();
+  });
 });

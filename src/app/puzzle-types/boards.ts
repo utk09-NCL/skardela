@@ -13,4 +13,5 @@ export const boards: { [Type in PuzzleType]: ComponentType<{ puzzle: PuzzleMap[T
   orbital: lazy(() => import("./orbital/Board").then((module) => ({ default: module.Board }))),
   tilt: lazy(() => import("./tilt/Board").then((module) => ({ default: module.Board }))),
   burrow: lazy(() => import("./burrow/Board").then((module) => ({ default: module.Board }))),
+  cascade: lazy(() => import("./cascade/Board").then((module) => ({ default: module.Board }))),
 };

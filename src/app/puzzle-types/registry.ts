@@ -1,6 +1,7 @@
 import type { Difficulty } from "../../shared/difficulty";
 import { puzzleIdOf, type PuzzleBase } from "../../shared/puzzle";
 import type { BurrowPuzzle } from "./burrow/puzzle";
+import type { CascadePuzzle } from "./cascade/puzzle";
 import type { ColourBinaryPuzzle } from "./colour-binary/puzzle";
 import type { GuzzlePuzzle } from "./guzzle/puzzle";
 import type { LaticsPuzzle } from "./latics/puzzle";
@@ -23,6 +24,7 @@ export type PuzzleMap = {
   orbital: OrbitalPuzzle;
   tilt: TiltPuzzle;
   burrow: BurrowPuzzle;
+  cascade: CascadePuzzle;
 };
 
 export type PuzzleType = keyof PuzzleMap;
@@ -72,6 +74,11 @@ export const puzzleTypes: { [Type in PuzzleType]: PuzzleTypeEntry<PuzzleMap[Type
     added: "2026-12-06",
     author: "skardela",
     generator: () => import("./burrow/generator"),
+  },
+  cascade: {
+    added: "2026-12-06",
+    author: "skardela",
+    generator: () => import("./cascade/generator"),
   },
 };
 

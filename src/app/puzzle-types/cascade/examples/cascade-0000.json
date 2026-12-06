@@ -1,0 +1,9 @@
+{
+  "id": "cascade-0000",
+  "type": "cascade",
+  "difficulty": "easy",
+  "author": "skardela",
+  "license": "CC-BY-4.0",
+  "switches": [".", ">.", "..."],
+  "bins": ".1.2"
+}

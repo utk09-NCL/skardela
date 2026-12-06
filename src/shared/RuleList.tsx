@@ -3,7 +3,7 @@ import styles from "./RuleList.module.css";
 
 // The fill of a small sample square. "empty" is an outline only. "water" is the water of Latics.
 // "monster" is an empty square with the Latics monster, as on the board. "wall" is a Latics or a Tilt wall.
-// "mole" is a found mole of Burrow, as on the board.
+// "mole" is a found mole of Burrow, as on the board. "lock" is the lock of a locked Cascade switch.
 type SampleFill =
   | "green"
   | "yellow"
@@ -13,10 +13,15 @@ type SampleFill =
   | "water"
   | "monster"
   | "wall"
-  | "mole";
+  | "mole"
+  | "lock";
 
-// The drawing of a sample that is not a symbol: the Latics monster and the Burrow mole.
-const drawings: Partial<Record<SampleFill, string>> = { monster: board.monster, mole: board.mole };
+// The drawing of a sample that is not a symbol: the Latics monster, the Burrow mole and the Cascade lock.
+const drawings: Partial<Record<SampleFill, string>> = {
+  monster: board.monster,
+  mole: board.mole,
+  lock: board.lock,
+};
 
 // A sample shows the colour and the symbol of a game square. "isGiven" adds the dot of a given square.
 type Sample = { fill: SampleFill; symbol: string; isGiven?: boolean };

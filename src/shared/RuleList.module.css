@@ -72,6 +72,16 @@
   width: 76%;
 }
 
+/* The Cascade lock in an empty square, in the text colour. The lock is a part of "src/shared/Board.module.css". */
+.sample[data-fill="lock"] {
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  color: var(--text-h);
+}
+
+.sample[data-fill="lock"] > span {
+  width: 64%;
+}
+
 /* A wall has the pattern of fine lines of a Latics and a Tilt wall. The edge is the edge of a Latics wall,
    so the sample shows clearly on the pill. */
 .sample[data-fill="wall"] {

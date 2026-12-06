@@ -1,0 +1,195 @@
+/* The base of the board, the status line and the buttons are in "src/shared/Board.module.css".
+   This file sets what is special to Cascade: the drawing of the triangle, the switches, the bins and the balls.
+   The drawing uses units: "Triangle.tsx" sets "--w" and "--h", the size of the drawing in units, and "--x" and
+   "--y", the place of each item in units. "--unit" is the size of one unit on the screen. */
+
+/* The board grows with the stage to a maximum width. The SVG of the lines and the HTML of the switches, the bins
+   and the balls use the same units, thus they stay together at each size. */
+.board {
+  --unit: calc(100cqi / var(--w));
+  position: relative;
+  width: min(100%, calc(var(--w) * 0.36rem));
+  aspect-ratio: var(--w) / var(--h);
+  container-type: inline-size;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The quiet lines from each switch to the two switches or bins below it. They are decoration only. */
+.guide {
+  stroke: var(--grid-line);
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+/* The path of the last ball is a line in the accent colour. The status tells the path too. */
+.path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Each item on the board has its centre at "--x" and "--y". */
+.switch,
+.falling {
+  position: absolute;
+  left: calc(var(--x) / var(--w) * 100%);
+  top: calc(var(--y) / var(--h) * 100%);
+  translate: -50% -50%;
+}
+
+/* A switch is a round button with its arrow, ↙ or ↘. The arrow tells the side, so colour is not the only signal. */
+.switch {
+  display: grid;
+  place-items: center;
+  width: calc(var(--unit) * 8);
+  aspect-ratio: 1;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text-h);
+  font-size: calc(var(--unit) * 4.4);
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+/* A locked switch has a soft fill, a thick edge and a lock. The lock is the signal, so colour is not the only signal. */
+.switch[data-locked="true"] {
+  border-width: 2.5px;
+  border-color: var(--text-muted);
+  background-color: var(--surface-muted);
+}
+
+/* The lock of a locked switch: a small round badge on its top right edge, in the colour of the thick edge.
+   The padlock in it has the colour "--surface": 5.7:1 (light) and 6:1 (dark) on "--text-muted".
+   A ring in the colour of the stage keeps the badge apart from the edge of the switch.
+   The padlock is a drawing of "src/shared/Board.module.css".
+   The place and the ring use the board unit, not pixels. Thus on a small board, the badge stays clear of the arrow. */
+.lockBadge {
+  position: absolute;
+  left: calc(50% + var(--unit) * 3.4);
+  top: calc(50% - var(--unit) * 3.4);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--unit) * 4);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  box-shadow: 0 0 0 calc(var(--unit) * 0.3) var(--stage);
+  color: var(--surface);
+}
+
+.lockBadge > span {
+  width: 62%;
+}
+
+.switch:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.switch[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* The hover edge has the text colour, as on the squares of the other boards. */
+.switch[aria-disabled="false"]:hover {
+  border-color: var(--text-h);
+}
+
+/* The bins are boxes with round bottom corners under the last row. The list has no marks. */
+.bins {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bin {
+  position: absolute;
+  left: calc(var(--x) / var(--w) * 100%);
+  top: calc(var(--y) / var(--h) * 100%);
+  translate: -50% 0;
+  width: calc(var(--unit) * 10);
+  height: calc(var(--unit) * 14);
+  border: 1.5px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 calc(var(--unit) * 3) calc(var(--unit) * 3);
+  background-color: var(--surface);
+}
+
+/* The bin of the next ball has a thick accent edge. Its text and the ball number of the status row tell it too. */
+.bin[data-next="true"] {
+  border-width: 2.5px;
+  border-color: var(--accent);
+}
+
+/* "1st", "2nd", "3rd" or "4th" at the bottom of the bin of a ball, in the mono font. */
+.binText {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--unit) * 1);
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: calc(var(--unit) * 3);
+  line-height: 1;
+  text-align: center;
+}
+
+/* A ball is a small filled circle with its number. */
+.ball {
+  display: grid;
+  place-items: center;
+  width: calc(var(--unit) * 5.6);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--text-h);
+  color: var(--surface);
+  font-family: var(--mono);
+  font-size: calc(var(--unit) * 3.2);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* A ball in its bin is at the top of the bin. Its centre is 5 units under the top, as "ballInBin" in "Triangle.tsx". */
+.inBin {
+  position: absolute;
+  top: calc(var(--unit) * 2.2);
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* The ball that falls is on top of the switches. It moves to its next place in the time of one row.
+   With "reduce motion", the ball does not fall. See "motion.ts". */
+.falling {
+  pointer-events: none;
+  transition:
+    left var(--row-time) linear,
+    top var(--row-time) linear;
+}
+
+/* The two buttons have the same width. */
+.action {
+  min-width: 9rem;
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* The status line is red after a wrong run. The text says it too, so colour is not the only signal. */
+.status[data-wrong="true"] {
+  color: var(--danger);
+}

@@ -2,6 +2,7 @@
 /* oxlint-disable import/max-dependencies */
 import { app } from "./app";
 import { burrow } from "./burrow";
+import { cascade } from "./cascade";
 import { colourBinary } from "./colour-binary";
 import { guzzle } from "./guzzle";
 import { home } from "./home";
@@ -22,6 +23,7 @@ export const text = {
   stats,
   puzzlePage,
   burrow,
+  cascade,
   "colour-binary": colourBinary,
   guzzle,
   latics,

@@ -28,6 +28,32 @@ const drawings: { [Type in PuzzleType]: ReactNode } = {
       />
     </>
   ),
+  // Three switches of the triangle, the path of a ball through two of them, and the floor of the bins.
+  cascade: (
+    <>
+      <g className={styles.ink} fill="none" stroke="currentColor" strokeWidth="1.6">
+        <circle cx="12" cy="5" r="2.6" />
+        <circle cx="7" cy="12" r="2.6" />
+        <circle cx="17" cy="12" r="2.6" />
+      </g>
+      <path
+        className={styles.accent}
+        d="M12 5 L17 12 L19 20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        className={styles.ink}
+        d="M3 20.5h18"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </>
+  ),
   // Two red and two blue squares.
   "colour-binary": (
     <>

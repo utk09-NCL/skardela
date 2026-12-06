@@ -6,6 +6,11 @@ export const symbols = {
     // A marked square shows this symbol. The player uses it to remember that no mole is there.
     mark: "×",
   },
+  cascade: {
+    // The arrow of a switch shows where it sends a ball: down on the left or down on the right.
+    left: "↙",
+    right: "↘",
+  },
   "colour-binary": {
     // A circle and a square have different shapes.
     R: "●",
