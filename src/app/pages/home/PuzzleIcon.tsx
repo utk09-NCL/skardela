@@ -5,6 +5,29 @@ import styles from "./PuzzleIcon.module.css";
 // A small drawing of each puzzle type, on a grid of 24 × 24. Each shape draws with "currentColor",
 // and its class sets the colour from a token. Thus the icons follow the theme.
 const drawings: { [Type in PuzzleType]: ReactNode } = {
+  // A mole looks out of the hills of its burrow, over the ground. The eyes are dark on each theme.
+  burrow: (
+    <>
+      <path
+        className={styles.ink}
+        d="M2 19 Q 7 9 12 19 Q 17 9 22 19"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <circle className={styles.accent} cx="12" cy="7" r="4" fill="currentColor" />
+      <circle className={styles.moleFace} cx="10.5" cy="6.5" r=".9" fill="currentColor" />
+      <circle className={styles.moleFace} cx="13.5" cy="6.5" r=".9" fill="currentColor" />
+      <path
+        className={styles.muted}
+        d="M2 21.5h20"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </>
+  ),
   // Two red and two blue squares.
   "colour-binary": (
     <>

@@ -83,6 +83,11 @@
      on "--stage". The halo around a planet is a soft circle of the same colour. It shows the pull. */
   --planet: var(--blue);
   --moon: light-dark(#7a7269, #8d857c);
+  /* A Burrow rock has the grey of a small Orbital planet. */
+  --stone: var(--moon);
+  /* The face of the Burrow mole, on the orange of "--brand": 4.99:1 (light) and 6.7:1 (dark).
+     The board, the rules key and the home page icon use it. */
+  --mole-face: #1a120a;
   /* The colour steps of the stats calendar: 1–3, 4–6 and 7 or more puzzles on a day. More puzzles give a darker
      colour in the light theme and a brighter colour in the dark theme. Each step has 3.1:1 or more on "--surface",
      and 1.8:1 or more on the step before it (measured). The day shows its number too, so the colour is not

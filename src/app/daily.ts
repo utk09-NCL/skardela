@@ -17,8 +17,9 @@ export function dayNumber(date: LocalDate): number {
 // "Random puzzle" uses a number in this range. The day numbers get to this range only after the year 2290.
 export const randomNumbers = { min: 100_000, max: 999_999 } as const;
 
-// The day number of the first day of the daily schedules: 16 November 2026. From this day, Guzzle and Numpuz
-// make the puzzle of a day with the puzzles of the days before it. Thus a word or an equation does not come back soon.
+// The day number of the first day of the daily schedules: 16 November 2026. From this day, Guzzle, Numpuz and Burrow
+// make the puzzle of a day with the puzzles of the days before it. Thus a word, an equation or a board does not come
+// back soon.
 // Do not change it: a different first day changes the puzzles of each day after it.
 export const firstDay = 1050;
 

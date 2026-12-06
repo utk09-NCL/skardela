@@ -1,4 +1,7 @@
+// This file puts the text of each part together, thus it imports each text file. The import count grows with each type.
+/* oxlint-disable import/max-dependencies */
 import { app } from "./app";
+import { burrow } from "./burrow";
 import { colourBinary } from "./colour-binary";
 import { guzzle } from "./guzzle";
 import { home } from "./home";
@@ -18,6 +21,7 @@ export const text = {
   home,
   stats,
   puzzlePage,
+  burrow,
   "colour-binary": colourBinary,
   guzzle,
   latics,

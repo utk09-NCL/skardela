@@ -281,4 +281,11 @@ describe("puzzle page rules", () => {
     const key = await screen.findByRole("list", { name: page.keyLabel });
     expect(key.querySelector('[data-fill="wall"]')).not.toBeNull();
   });
+
+  // The key of Burrow draws a found mole as on the board, not an empty orange square.
+  it("shows the mole drawing in the key of burrow", async () => {
+    renderAt("/puzzles/burrow-easy-1");
+    const key = await screen.findByRole("list", { name: page.keyLabel });
+    expect(key.querySelector('[data-fill="mole"] > span')).not.toBeNull();
+  });
 });

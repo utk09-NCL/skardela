@@ -1,0 +1,8 @@
+{
+  "id": "burrow-0000",
+  "type": "burrow",
+  "difficulty": "easy",
+  "author": "skardela",
+  "license": "CC-BY-4.0",
+  "board": ["......", "....M.", "......", "......", "......", ".M...."]
+}

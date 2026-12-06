@@ -1,6 +1,8 @@
 // This file checks each puzzle type, thus it imports from each type folder. The import count grows with each type.
 /* oxlint-disable import/max-dependencies */
 import { describe, expect, it } from "vitest";
+import burrowExample from "../src/app/puzzle-types/burrow/examples/burrow-0000.json";
+import { findPuzzleProblems as findBurrowProblems } from "../src/app/puzzle-types/burrow/puzzle";
 import colourBinaryExample from "../src/app/puzzle-types/colour-binary/examples/colour-binary-0000.json";
 import { findPuzzleProblems as findColourBinaryProblems } from "../src/app/puzzle-types/colour-binary/puzzle";
 import { obeysRules } from "../src/app/puzzle-types/colour-binary/rules-check";
@@ -39,6 +41,7 @@ type AnyPuzzle = PuzzleMap[PuzzleType];
 const checks: {
   [Type in PuzzleType]: { example: unknown; findProblems: (puzzle: PuzzleMap[Type]) => string[] };
 } = {
+  burrow: { example: burrowExample, findProblems: findBurrowProblems },
   "colour-binary": {
     example: colourBinaryExample,
     // A colour-binary puzzle must also have exactly one answer, and the answer must obey the rules.

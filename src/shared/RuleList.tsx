@@ -3,7 +3,20 @@ import styles from "./RuleList.module.css";
 
 // The fill of a small sample square. "empty" is an outline only. "water" is the water of Latics.
 // "monster" is an empty square with the Latics monster, as on the board. "wall" is a Latics or a Tilt wall.
-type SampleFill = "green" | "yellow" | "red" | "blue" | "empty" | "water" | "monster" | "wall";
+// "mole" is a found mole of Burrow, as on the board.
+type SampleFill =
+  | "green"
+  | "yellow"
+  | "red"
+  | "blue"
+  | "empty"
+  | "water"
+  | "monster"
+  | "wall"
+  | "mole";
+
+// The drawing of a sample that is not a symbol: the Latics monster and the Burrow mole.
+const drawings: Partial<Record<SampleFill, string>> = { monster: board.monster, mole: board.mole };
 
 // A sample shows the colour and the symbol of a game square. "isGiven" adds the dot of a given square.
 type Sample = { fill: SampleFill; symbol: string; isGiven?: boolean };
@@ -28,7 +41,11 @@ function SampleSquare({ sample }: { sample: Sample }) {
       data-given={sample.isGiven === true}
       aria-hidden="true"
     >
-      {sample.fill === "monster" ? <span className={board.monster} /> : sample.symbol}
+      {drawings[sample.fill] === undefined ? (
+        sample.symbol
+      ) : (
+        <span className={drawings[sample.fill]} />
+      )}
     </span>
   );
 }
