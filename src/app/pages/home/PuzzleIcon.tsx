@@ -17,8 +17,8 @@ const drawings: { [Type in PuzzleType]: ReactNode } = {
         strokeLinecap="round"
       />
       <circle className={styles.accent} cx="12" cy="7" r="4" fill="currentColor" />
-      <circle cx="10.5" cy="6.5" r=".9" fill="#1a120a" />
-      <circle cx="13.5" cy="6.5" r=".9" fill="#1a120a" />
+      <circle className={styles.moleFace} cx="10.5" cy="6.5" r=".9" fill="currentColor" />
+      <circle className={styles.moleFace} cx="13.5" cy="6.5" r=".9" fill="currentColor" />
       <path
         className={styles.muted}
         d="M2 21.5h20"

@@ -43,9 +43,8 @@
   background-image: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 6px);
 }
 
-/* The rock: a grey stone with uneven sides and a darker edge. */
+/* The rock: a grey stone ("--stone") with uneven sides and a darker edge. */
 .rock {
-  --stone: light-dark(#7a7269, #8d857c);
   display: block;
   width: 58%;
   aspect-ratio: 5 / 4;

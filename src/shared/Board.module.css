@@ -141,18 +141,17 @@
 }
 
 /* The Burrow mole: a round orange head with two eyes and a nose. The rules key of Burrow shows the same mole.
-   The orange is the orange of the Burrow icon. The face is dark, with 5:1 or more on the orange.
+   The orange is the orange of the Burrow icon. The face is dark: see "--mole-face".
    The face is the signal of a mole, so the colour is not the only signal. */
 .mole {
-  --face: #1a120a;
   display: block;
   width: 62%;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 34% 40%, var(--face) 0 8%, transparent 9%),
-    radial-gradient(circle at 66% 40%, var(--face) 0 8%, transparent 9%),
-    radial-gradient(circle at 50% 64%, var(--face) 0 11%, transparent 12%), var(--brand);
+    radial-gradient(circle at 34% 40%, var(--mole-face) 0 8%, transparent 9%),
+    radial-gradient(circle at 66% 40%, var(--mole-face) 0 8%, transparent 9%),
+    radial-gradient(circle at 50% 64%, var(--mole-face) 0 11%, transparent 12%), var(--brand);
 }
 
 /* The line under the stage: the status text on the left and the numbers on the right. See "StatusRow.tsx".
