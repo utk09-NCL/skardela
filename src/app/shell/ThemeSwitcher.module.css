@@ -47,3 +47,14 @@
     width: 1.75rem;
   }
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes the fill and the shadow.
+   The selected theme then has the selection colours of the system. See "src/index.css". */
+@media (forced-colors: active) {
+  .choice[aria-pressed="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+}

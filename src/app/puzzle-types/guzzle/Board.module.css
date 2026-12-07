@@ -162,3 +162,54 @@
   font-size: 0.625rem;
   line-height: 1;
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill.
+   See the forced colours rule in "src/index.css".
+   - A marked or a fixed square keeps its colours, as on the other boards.
+   - A square of the selected word has a thick edge in the selection colour of the system. Its soft fill is too
+     pale on the background of the system.
+   - In this mode, the edge of each clue is visible. Thus only the clue of the selected word has a coloured edge.
+   - A key with an "inWord" hint keeps its yellow colours. Its count has the dark text colour of the key,
+     because the muted colour is too pale on yellow.
+   - A key with a "wrong" hint has the muted colour of the system. Its symbol also shows the hint.
+   - The browser puts a box with the background colour behind the arrow of a square. The box covers the corner
+     of the square edge. Thus the arrow has "forced-color-adjust: none". It has the text colour of its square. */
+@media (forced-colors: active) {
+  .square:is(
+    [data-mark="correct"],
+    [data-mark="present"],
+    [data-mark="absent"],
+    [data-fixed="true"]
+  ) {
+    forced-color-adjust: none;
+  }
+
+  .square[data-in-word="true"][data-mark="none"] {
+    border-width: 3px;
+    border-color: Highlight;
+  }
+
+  .clue {
+    border-inline-start-color: Canvas;
+  }
+
+  .clue[aria-current="true"] {
+    border-inline-start-color: Highlight;
+  }
+
+  .key[data-hint="inWord"] {
+    forced-color-adjust: none;
+  }
+
+  .key[data-hint="inWord"] .count {
+    color: inherit;
+  }
+
+  .key[data-hint="wrong"] {
+    color: GrayText;
+  }
+
+  .arrow {
+    forced-color-adjust: none;
+  }
+}

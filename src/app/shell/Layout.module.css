@@ -232,3 +232,24 @@
     grid-column: 1;
   }
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill and shadow.
+   The current page has the selection colours of the system. The streak dot has the text colour of the system.
+   The header has the full background colour of the system, because the page must not show through it.
+   See the forced colours rule in "src/index.css". */
+@media (forced-colors: active) {
+  .header {
+    background-color: Canvas;
+  }
+
+  .tab[data-current="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .streakDot {
+    background-color: CanvasText;
+  }
+}

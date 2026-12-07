@@ -89,3 +89,34 @@
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill, pattern and shadow.
+   See the forced colours rule in "src/index.css".
+   - The grass keeps its green colours, as the "not dug" sample in the rules key.
+   - The rock pattern has the text colour of the system. The rock keeps its grey colour.
+   - The ring of the last dug square is a thick border, because the browser removes the inset shadow.
+   - The selected mode has the selection colours of the system. */
+@media (forced-colors: active) {
+  .square[data-view="notDug"] {
+    forced-color-adjust: none;
+  }
+
+  .square[data-view="rock"] {
+    --line: CanvasText;
+    --fill: Canvas;
+    --fill-edge: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .square[data-last="true"] {
+    border-width: 3px;
+  }
+
+  .modes > .mode[aria-pressed="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+}

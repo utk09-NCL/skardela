@@ -30,6 +30,21 @@
   --fill-edge: var(--line);
 }
 
+/* In forced colours mode (for example Windows High Contrast), the browser removes the wall pattern and the water
+   fill. The wall pattern then has the text colour of the system, and the water keeps its blue colours.
+   See the forced colours rule in "src/index.css". */
+@media (forced-colors: active) {
+  .square[data-square="#"] {
+    --line: CanvasText;
+    --fill: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .waterArea {
+    forced-color-adjust: none;
+  }
+}
+
 /* A mirror from the tray has a dashed edge, so the player can see which mirrors can go back to the tray. */
 .square[data-from-tray="true"] {
   border-style: dashed;

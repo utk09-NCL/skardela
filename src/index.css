@@ -115,6 +115,22 @@
   color-scheme: dark;
 }
 
+/* In forced colours mode (for example Windows High Contrast), the system sets the colours of the page.
+   Some pieces keep their own colours, for example a red square, a wall pattern or a ball. They then use the
+   light or the dark values for the background of the system. The theme switcher does not change them.
+   The rules for each piece are in the ".module.css" file of the piece. These rules use four methods:
+   - A piece whose colour is a part of the puzzle keeps its colours ("forced-color-adjust: none").
+     Its symbol or its shape also shows the colour.
+   - A pattern of lines, for example on a wall, has the text colour of the system ("CanvasText").
+   - A selected or a current item has the selection colours of the system ("Highlight"). It also has
+     "forced-color-adjust: none", because the browser puts a box with the background colour behind its text.
+   - The browser removes shadows, thus an edge or a ring that is a shadow becomes a border or an outline. */
+@media (forced-colors: active) {
+  :root[data-theme] {
+    color-scheme: light dark;
+  }
+}
+
 html {
   font-size: 100%;
   scroll-behavior: smooth;

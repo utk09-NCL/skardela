@@ -388,3 +388,25 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes the fill of each day.
+   The days of the calendar and the key under it keep their colours. The colour shows the number of puzzles.
+   The soft fill of a day with no puzzles and the edge of a day after today are too pale in this mode.
+   Thus a day with no puzzles has a solid edge, and a day after today has a dashed edge.
+   See the forced colours rule in "src/index.css". */
+@media (forced-colors: active) {
+  .day {
+    forced-color-adjust: none;
+  }
+
+  .day[data-step="0"] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .day[data-future="true"] {
+    outline: 1px dashed CanvasText;
+    outline-offset: -1px;
+    box-shadow: none;
+  }
+}

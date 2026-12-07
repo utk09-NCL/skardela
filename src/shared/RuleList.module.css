@@ -137,3 +137,31 @@
   font-size: 0.625rem;
   vertical-align: 0;
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill, pattern and shadow.
+   The samples then look as the pieces on the board in this mode. See the forced colours rule in "src/index.css".
+   - A sample with a colour keeps its colours, as the coloured squares on the boards.
+   - The wall pattern has the text colour of the system.
+   - The edge of a sample with no fill is an outline, because the browser removes the inset shadow. */
+@media (forced-colors: active) {
+  .sample:is(
+    [data-fill="green"],
+    [data-fill="yellow"],
+    [data-fill="red"],
+    [data-fill="blue"],
+    [data-fill="water"]
+  ) {
+    forced-color-adjust: none;
+  }
+
+  .sample[data-fill="wall"] {
+    --line: CanvasText;
+    --surface: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .sample:is([data-fill="empty"], [data-fill="monster"], [data-fill="mole"], [data-fill="lock"]) {
+    outline: 1.5px solid CanvasText;
+    outline-offset: -1.5px;
+  }
+}

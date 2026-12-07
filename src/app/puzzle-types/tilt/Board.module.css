@@ -243,3 +243,35 @@
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill, pattern and shadow.
+   See the forced colours rule in "src/index.css".
+   - The wall pattern has the text colour of the system.
+   - The balls and the holes keep their colours. Their icons also show the colour.
+   - The frame is an outline, because the browser removes the shadows. The focus ring replaces it.
+   - The button of the last tilt has the selection colours of the system. */
+@media (forced-colors: active) {
+  .square[data-wall="true"] {
+    --line: CanvasText;
+    --fill: Canvas;
+    --fill-edge: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ball,
+  .hole {
+    forced-color-adjust: none;
+  }
+
+  .grid {
+    outline: 2px solid CanvasText;
+    outline-offset: var(--frame-gap);
+  }
+
+  .arrows > .arrow[data-pressed="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

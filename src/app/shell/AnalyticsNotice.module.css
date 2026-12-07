@@ -51,3 +51,11 @@
 .ok:hover {
   background-color: var(--accent-hover);
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes the fill of the button.
+   A border shows the edge of the button. See "src/index.css". */
+@media (forced-colors: active) {
+  .ok {
+    border: 1px solid CanvasText;
+  }
+}

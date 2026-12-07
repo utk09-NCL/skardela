@@ -484,3 +484,33 @@
   font-size: 0.9375rem;
   line-height: 1.55;
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill, gradient and shadow.
+   See the forced colours rule in "src/index.css".
+   - The ring has a thin outline in the text colour of the system. The solved part is a thick arc in that colour.
+   - The selected chip has the selection colours of the system.
+   - The level to play next has a thick edge, because the browser removes its inset shadow.
+   - The plus sign of a question has the text colour of the system. */
+@media (forced-colors: active) {
+  .ring::before {
+    border: 1px solid CanvasText;
+    background: conic-gradient(CanvasText calc(var(--part) * 1turn), transparent 0);
+    forced-color-adjust: none;
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .level[data-next="true"] {
+    border-width: 2px;
+  }
+
+  .question summary::after {
+    --text-muted: CanvasText;
+    forced-color-adjust: none;
+  }
+}

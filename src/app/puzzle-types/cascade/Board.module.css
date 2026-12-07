@@ -193,3 +193,19 @@
 .status[data-wrong="true"] {
   color: var(--danger);
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes the fill of the ball.
+   The ball then has the text colour of the system, and its number has the background colour of the system.
+   The quiet guide lines are too pale on a light background, thus they have the text colour of the system.
+   They stay thin, so the thick path of the last ball still shows clearly. See "src/index.css". */
+@media (forced-colors: active) {
+  .ball {
+    background-color: CanvasText;
+    color: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .guide {
+    stroke: CanvasText;
+  }
+}

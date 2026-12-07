@@ -29,6 +29,14 @@
   background-color: var(--on-fill);
 }
 
+/* In forced colours mode (for example Windows High Contrast), the browser removes the fill of each square.
+   A red or a blue square keeps its colours and the dot of a given square. See "src/index.css". */
+@media (forced-colors: active) {
+  .square:is([data-colour="R"], [data-colour="B"]) {
+    forced-color-adjust: none;
+  }
+}
+
 /* A short shake when the player tries to change a given square. */
 .square[data-shake="true"] {
   animation: shake 320ms ease-in-out;

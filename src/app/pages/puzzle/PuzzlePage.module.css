@@ -487,3 +487,24 @@
   left: -1.125rem;
   color: var(--text-muted);
 }
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill and shadow.
+   See the forced colours rule in "src/index.css".
+   - The current level has the selection colours of the system. Its ✓ has the same text colour.
+   - The marks of the result keep their colours, as the squares on the boards. */
+@media (forced-colors: active) {
+  .tab[data-current="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .tab[data-current="true"] .tabMark {
+    color: HighlightText;
+  }
+
+  .mark {
+    forced-color-adjust: none;
+  }
+}

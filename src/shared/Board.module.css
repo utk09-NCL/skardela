@@ -166,9 +166,17 @@
     center / contain no-repeat;
 }
 
-/* In forced colours mode (for example Windows High Contrast), the browser changes each background colour,
-   thus the mask shows nothing. The lock then has the text colour of the system, on the board and in the key. */
+/* In forced colours mode (for example Windows High Contrast), the browser changes each background colour and
+   removes each gradient. Thus the monster, the mole and the lock show nothing, on the board and in the key.
+   - The monster and the mole keep their own colours. The colour of a Latics monster tells which beam can hit it.
+   - The lock has the text colour of the system.
+   See the forced colours rule in "src/index.css". */
 @media (forced-colors: active) {
+  .monster,
+  .mole {
+    forced-color-adjust: none;
+  }
+
   .lock {
     forced-color-adjust: none;
     background-color: CanvasText;
@@ -308,4 +316,13 @@
 .dangerSolid:hover:enabled {
   border-color: var(--danger-hover);
   background-color: var(--danger-hover);
+}
+
+/* In forced colours mode, the browser removes the fill of a button. Then a button with no border, for example
+   "Drop ball" or a Guzzle key, looks like plain text. A border shows the edge of each button.
+   "CanvasText" is the text colour of the contrast theme, thus the border shows in each contrast theme. */
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid CanvasText;
+  }
 }
