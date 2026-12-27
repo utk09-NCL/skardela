@@ -18,8 +18,11 @@
   min-width: 0;
 }
 
+/* The padding makes the link easy to tap on a phone. The margin removes the padding from the layout. */
 .back {
   justify-self: start;
+  margin-block: -0.5rem;
+  padding-block: 0.5rem;
   color: var(--text-muted);
   font-family: var(--mono);
   font-size: 0.75rem;

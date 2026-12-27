@@ -13,8 +13,9 @@ The argument is the number of the issue that the change closes. It is optional.
 
 ## Step 1: Check the change
 
-1. Run `git status` and `git diff`. Make sure that each changed file is part of the task. If a file is not part of the task, ask the author.
-2. Run `npm run fix && npm run check`. If a check fails, stop. Show the author the error.
+1. Run `git status` and `git diff`. Make sure that each changed file is part of the task. If a file is not part of the task, ask the author. Look for files that a tool made by mistake, for example a snapshot or a screenshot.
+2. For a new puzzle type, make sure that `added` in `src/app/puzzle-types/registry.ts` is the date of today. It is the date of the first commit of the type.
+3. Run `npm run fix && npm run check`. If a check fails, stop. Show the author the error.
 
 ## Step 2: Make a branch
 

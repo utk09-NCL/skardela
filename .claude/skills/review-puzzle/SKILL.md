@@ -41,4 +41,7 @@ Do not fix the code or the tests yourself.
 
 ## Step 4: Summary
 
-Show the author a summary: each problem, its verdict (code, test or rule) and its fix.
+Show the author a summary: each problem, its verdict (code, test or rule) and its fix. Then tell the next step:
+
+- If the browser check did not run yet, or if a fix changed what the player sees: `/verify-puzzle <type>`.
+- If the browser check has no "Fail": `/review-code` for a senior review of the full puzzle type.

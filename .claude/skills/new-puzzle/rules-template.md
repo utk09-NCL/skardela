@@ -29,10 +29,12 @@ See src/app/puzzle-types/tilt/rules.md for a complete example.
 ## Motion
 
 - <Each animation and its time. What an input does during the animation. What occurs when "reduce motion" is on.>
+- After the solve, the board shows the solve burst, as each other board does. When "reduce motion" is on, the board shows no burst.
 
 ## Screen reader
 
 - <The name of each square or item. What the screen reader says after each move.>
+- <If the status changes during an animation. How long the text of an action that did nothing stays.>
 
 ## End
 
@@ -56,6 +58,7 @@ See src/app/puzzle-types/tilt/rules.md for a complete example.
 
 - <How `generator.ts` makes a random puzzle of each level. The browser makes one new puzzle of each level each day.>
 - <The puzzles that the generator refuses, for example a puzzle with no solution or with two answers.>
+- <How many different puzzles each level has. If a daily puzzle can come back soon, the rule that prevents it.>
 
 ## Example
 

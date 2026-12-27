@@ -21,7 +21,7 @@ In this file and in the files in `.claude/`, "the author" is the person who give
 
 ## Commands
 
-Use the npm scripts. Do not use `npx`. To run a script on some files only, put the paths after `--`.
+Use the npm scripts. Do not use `npx`. To run a script on some files only, put the paths after `--`. Write each path in the command. Do not put more than one path in a shell variable: zsh reads them as one path, and the tool then checks no files.
 
 | Command                         | What it does                                                                                      |
 | ------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -42,6 +42,7 @@ Use the npm scripts. Do not use `npx`. To run a script on some files only, put t
 - Use the shared code in `src/shared/` before you write new code.
 - Keep the puzzle logic pure. `rules-check.ts`, `machine.ts`, `solver.ts` and `generator.ts` have no React, no DOM and no side effects.
 - Make each control work with a keyboard and a screen reader. Do not use colour as the only signal.
+- Make each item show in a contrast theme (`forced-colors: active`). See "Contrast themes" in `.claude/skills/modern-css/SKILL.md`.
 - Use strict TypeScript. Do not use `any` or `@ts-ignore`. The lint check refuses `any`.
 - To turn off a lint rule, turn it off for one line and give the reason: `// oxlint-disable-next-line <rule> -- <reason>`. Turn off a rule for a full file only when the rule is about the full file, for example `max-lines`.
 - Use the logger in `src/shared/logger.ts`. The lint check refuses `console`.
@@ -75,7 +76,7 @@ Write the simplest code that does the task correctly. Simple code is easy to rea
 
 ## Workflows
 
-Each workflow is a skill in `.claude/skills/<name>/SKILL.md`. In Claude Code, type the command. In a different tool, read the `SKILL.md` file and do its steps. The skills use the agents in `.claude/agents/`.
+Each workflow is a skill in `.claude/skills/<name>/SKILL.md`. In Claude Code, type the command. In a different tool, read the `SKILL.md` file and do its steps. The skills use the agents in `.claude/agents/`. The folder `.agents/skills/` has a copy of each skill for other tools. When you change a skill, change the copy too.
 
 | Task                                             | Command                                                                        |
 | ------------------------------------------------ | ------------------------------------------------------------------------------ |

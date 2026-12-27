@@ -13,7 +13,7 @@ vi.mock(import("./log"), () => ({ createMoveLog: () => onMove }));
 // The example is the rules.md example. The fewest tilts are 5: down, left, up, down, right.
 const puzzle = example as TiltPuzzle;
 
-// jsdom has no "matchMedia". This stub gives the setting "reduce motion" to the hook in "motion.ts".
+// "src/test/setup.ts" removes "matchMedia". This stub gives the setting "reduce motion" to the hook in "motion.ts".
 function stubReduceMotion(isOn: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: isOn && query === "(prefers-reduced-motion: reduce)",

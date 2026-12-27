@@ -56,7 +56,7 @@ function pathLine(container: HTMLElement): Element | null {
   return container.querySelector('[data-path="last"]');
 }
 
-// A "reduce motion" setting for the hook "useReducedMotion". jsdom has no "matchMedia".
+// A "reduce motion" setting for the hook "useReducedMotion". "src/test/setup.ts" removes "matchMedia".
 function stubReduceMotion(isOn: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: isOn && query === "(prefers-reduced-motion: reduce)",

@@ -27,6 +27,11 @@ if (typeof HTMLDialogElement.prototype.showModal !== "function") {
   HTMLDialogElement.prototype.close = close;
 }
 
+// The answer of the jsdom "matchMedia" is "reduce motion is off", thus each animation runs in real time.
+// Without "matchMedia", the browser cannot tell, and each move shows at once. See "useReducedMotion".
+// A test that needs a setting gives its own "matchMedia" with "vi.stubGlobal".
+Reflect.deleteProperty(window, "matchMedia");
+
 afterEach(() => {
   cleanup();
   // Each test starts as a new player, so the saved data and the play session from an earlier test are removed.

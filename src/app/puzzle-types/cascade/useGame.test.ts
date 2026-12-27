@@ -16,7 +16,7 @@ const puzzle = example as CascadePuzzle;
 // The index of a switch from its row and its number in "rules.md", from 1.
 const at = (row: number, number: number) => switchIndex(row - 1, number - 1);
 
-// jsdom has no "matchMedia". This stub gives the setting "reduce motion" to "useReducedMotion".
+// "src/test/setup.ts" removes "matchMedia". This stub gives the setting "reduce motion" to "useReducedMotion".
 function stubReduceMotion(isOn: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: isOn && query === "(prefers-reduced-motion: reduce)",

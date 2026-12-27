@@ -14,13 +14,14 @@ The first argument is the puzzle type name. The second argument is the URL of th
 ## Step 1: Get the URL of the dev server
 
 1. If the author gave a URL, use it.
-2. If not, run `npm run dev` in the background. Read the local URL from its output, for example `http://localhost:5173`.
+2. If not, find out if the dev server runs: `curl -s -o /dev/null -w "%{http_code}" http://localhost:5173`. The result `200` tells that it runs. Use this URL.
+3. If it does not run, run `npm run dev` in the background. Read the local URL from its output, for example `http://localhost:5173`.
 
 ## Step 2: Start the browser checker
 
 1. Start the `puzzle-browser-checker` agent. Give it the type name and the URL.
 2. Wait for its report.
-3. Show the author the table from the report.
+3. Show the author the table and the observations from the report.
 
 ## Step 3: Tell the next step
 

@@ -47,6 +47,7 @@ If you cannot show the bug, stop. Tell the author what you tried. Ask for more f
 | The puzzles of the day, or a puzzle ID      | `src/app/daily.ts`, `src/app/puzzles.ts`, `src/shared/puzzle.ts`                                   |
 | A page, a link or a URL                     | `src/app/routes.tsx`, `src/app/puzzles.ts`                                                         |
 | The look or the layout                      | the `.module.css` file of the component, `src/index.css`                                           |
+| An item does not show in a contrast theme   | the `forced-colors` block in the `.module.css` file, "Contrast themes" in the `modern-css` skill   |
 
 ## Step 4: Fix
 

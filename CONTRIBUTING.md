@@ -118,10 +118,13 @@ parts into their own files. See `guzzle/` for an example: `useGame.ts`, `Grid.ts
    - Keep only a puzzle that passes all data checks. Stop the search after a count of tries, not after a time.
    - Keep the generator pure and fast, because the player waits for the board. The slowest level of Latics takes
      about 200 ms on a fast computer.
-   - If a level has only some thousand different puzzles, make sure that a daily puzzle does not come back soon.
-     See `dailyEquations` in `numpuz/generator.ts`.
+   - Make sure that a daily puzzle does not come back soon. `npm run validate` refuses a repeat in 90 days. The random
+     puzzles of a level are often not equally likely, thus count the repeats, not only the different puzzles.
+     See `dailyEquations` in `numpuz/generator.ts` and `dailyLayouts` in `cascade/generator.ts`.
+     If your type uses such a schedule, add its name to the comment of `firstDay` in `src/app/daily.ts`.
    - In `generator.test.ts`, test that fixed IDs give fixed puzzles. A change to these puzzles changes the puzzles of each day.
-4. In `src/app/puzzle-types/registry.ts`, add your type to `PuzzleMap` and to `puzzleTypes`. Give it `added`, the date of the
+4. In `src/app/puzzle-types/registry.ts`, add your type at the end of `PuzzleMap` and of `puzzleTypes`. The home page shows
+   the cards in this order. Give it `added`, the date of the
    first commit of the type, for example `"2026-11-21"`. The home page marks a type of the last two weeks as new.
    Give it `author`, the credit that the pages show, and `generator`, the import of your `generator.ts`.
 5. Run `npm run typecheck`. TypeScript then shows each place that needs your type:
@@ -131,6 +134,9 @@ parts into their own files. See `guzzle/` for an example: `useGame.ts`, `Grid.ts
    - `src/app/pages/home/PuzzleIcon.tsx`: the small icon of your type on the home page. Draw it on a grid of
      24 × 24 with `currentColor`, and give each shape a colour class from `PuzzleIcon.module.css`.
    - `tools/puzzles.test.ts`: your example and your data check. The test makes 90 days of puzzles with your generator.
+   - `src/shared/RuleList.tsx`, only when `rulesKey` needs a new sample. Use the same drawing as the board: put it in
+     `src/shared/Board.module.css`. Add a test for the sample to `src/app/pages/puzzle/PuzzlePage.test.tsx`.
+     TypeScript does not show this place.
 6. Put emoji symbols in `src/text/symbols.ts`, not in other files.
 7. In `useGame.ts`, call `usePuzzleTracking` from `src/shared/`. Give it `isSolved` and `scoreOf` of your machine,
    the moves of the state, and `createMoveLog` from your `log.ts`.
@@ -148,6 +154,8 @@ parts into their own files. See `guzzle/` for an example: `useGame.ts`, `Grid.ts
 - Use the shared code in `src/shared/` before you write new code. For example `RuleList`, `useTabStop`, `useFocusWhen`, `useReducedMotion`,
   `Board.module.css`, `gridStyle` and `PuzzleBase`.
 - Make each control work with a keyboard and a screen reader. Do not use colour as the only signal.
+- Use the colour tokens in `src/index.css`. Do not write a new colour in a different file. Black and white are permitted in a shadow or in `color-mix()`.
+- Make each item show in a contrast theme, for example Windows High Contrast. See the comment about forced colours in `src/index.css`.
 - Write comments and UI text in simple, clear English.
 - Do not weaken or skip tests.
 

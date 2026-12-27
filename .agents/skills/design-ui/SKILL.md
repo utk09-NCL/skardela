@@ -18,7 +18,7 @@ Skardela looks like warm paper with dark ink and orange. It uses the fonts Funne
 ## Step 2: See the current page
 
 1. If the dev server does not run, run `npm run dev` in the background. Read the URL from its output.
-2. Open the page in the browser. Take screenshots at 1280 × 800 and at 320 × 640, in the light and in the dark theme. Keep them for step 6.
+2. Read `.claude/skills/browser-check/SKILL.md`. Then open the page in the browser. Take screenshots at 1280 × 800 and at 320 × 640, in the light and in the dark theme. Keep them for step 6.
 3. If you have no browser tools, ask the author for screenshots.
 
 ## Step 3: Read the design system
@@ -45,6 +45,8 @@ Obey these rules:
 - Keep each animation short: 200 ms or less for feedback. `src/index.css` stops the CSS animations when "reduce motion" is on. A JavaScript animation must obey "reduce motion" too: use `useReducedMotion` in `src/shared/useReducedMotion.ts`, as `tilt/motion.ts` does.
 - Show a state with a `data-*` or an `aria-*` attribute, and give it a style in CSS. Then a unit test can check the attribute.
 - Do not use colour as the only signal. Add a symbol, a shape or a text.
+- Draw an object, for example a lock, with CSS or with an SVG. Do not use a colour emoji as a picture, because it does not look like the rest of the app. A text symbol is permitted, for example ✓ or ×.
+- Make each item show in a contrast theme. Obey "Contrast themes" in `.claude/skills/modern-css/SKILL.md`.
 - Put text in `src/text/en/` and emoji symbols in `src/text/symbols.ts`.
 
 ## Step 6: Check

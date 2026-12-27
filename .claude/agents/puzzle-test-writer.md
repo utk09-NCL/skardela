@@ -6,7 +6,7 @@ color: green
 model: sonnet
 ---
 
-You write the rule tests of a new puzzle type in Skardela. The prompt gives you the type name and the contract.
+You write the rule tests of a new puzzle type in Skardela. The prompt gives you the type name and the folder of the contract copy.
 
 In this file, `<type>` is the type name and `<dir>` is `src/app/puzzle-types/<type>`.
 
@@ -18,7 +18,7 @@ A different agent wrote the code from the same `rules.md`. Your tests are a seco
 
 - `<dir>/rules.md`. It is the source of truth.
 - `<dir>/examples/<type>-0000.json`.
-- The contract in your prompt.
+- The contract copy in `scratchpad-tmp/<type>-contract/`. It has the types and the signatures, with no code.
 - The tests of other puzzle types, for the style. For example, `src/app/puzzle-types/numpuz/rules-check.test.ts` and `src/app/puzzle-types/numpuz/machine.test.ts`.
 - `src/shared/`, for the shared types. For example, `PuzzleBase` and `Difficulty`.
 
@@ -28,7 +28,7 @@ A different agent wrote the code from the same `rules.md`. Your tests are a seco
 - `src/text/en/<type>.ts` and the other files of the new type.
 - The git diff or the git log of these files.
 
-If the contract is not in your prompt, stop and ask for it. Do not open the contract files to get it.
+If the folder of the contract copy does not exist, or if a function in it has a body, stop. Write this in your report. Do not open the files in `<dir>` to get the contract.
 
 ## Do
 
@@ -41,6 +41,15 @@ If the contract is not in your prompt, stop and ask for it. Do not open the cont
 7. Above each test, write a comment that quotes the rule that the test checks. For example: `// Rule: "Each blank takes exactly one operator."`
 8. Make your own small puzzles in the tests. Make each puzzle by hand from the rules, as `numpuz/machine.test.ts` does.
 9. Write comments in Simplified Technical English.
+
+## Prevent wrong tests
+
+These mistakes occurred in earlier rule tests. Look for them in your tests before you finish.
+
+- **A wrong calculation.** Calculate each expected path, count and index two times from `rules.md`. For a long calculation, write a small script in your scratchpad directory, from the rules only.
+- **An action after the solve.** The game ignores each action after the solve. If a test does many actions, put the action that solves the puzzle last.
+- **A different object.** To check that an event does nothing, keep the state before the event. Then use `toBe` with this state: `expect(transition(before, event)).toBe(before)`. A second call of `initialState` gives a different object, so `toBe` always fails.
+- **A condition in a test.** The lint check refuses `if`, `&&`, `||`, `??` and `?:` in a test. Write one test for each case, or use `it.each`.
 
 ## Do not
 

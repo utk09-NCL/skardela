@@ -11,8 +11,9 @@ Arguments: $ARGUMENTS
 ## Step 1: Find the change
 
 - A PR number: run `gh pr view <number>` and `gh pr checks <number>`. Use `gh pr diff <number>` to get the change.
+- A GitHub URL: the end of `/pull/<number>` is a PR number. The end of `/pull/new/<branch>` or `/tree/<branch>` is a branch name, and it has no pull request yet.
 - A branch name: the change is `git diff main...<branch>`.
-- No argument: the change is the local changes. Use `git status` and `git diff HEAD`. Include the new files that git does not track yet.
+- No argument: the change is the local changes. Use `git status` and `git diff HEAD`. Include the new files that git does not track yet, because `git diff` does not show them.
 
 Find the purpose of the change in the PR text or in its issue. If you cannot find it, ask the author.
 
@@ -23,6 +24,8 @@ Start the `code-reviewer` agent. Give it:
 - The command that gets the change, from step 1.
 - The purpose of the change.
 - For a pull request, the CI result from `gh pr checks`.
+- For a puzzle type, the path of its `rules.md`.
+- The URL of the dev server, if it runs.
 
 ## Step 3: Report
 

@@ -7,7 +7,7 @@ color: orange
 
 You review a new puzzle type in Skardela. The prompt gives you the type name, the output of the failed tests and the browser findings.
 
-In this file, `<dir>` is `src/app/puzzle-types/<type>`.
+In this file, `<type>` is the type name and `<dir>` is `src/app/puzzle-types/<type>`.
 
 Read "Puzzle workflow" in `AGENTS.md` first.
 
@@ -26,6 +26,9 @@ Read "Puzzle workflow" in `AGENTS.md` first.
    - **Rule not clear**: the rule permits more than one behaviour, or no rule tells the behaviour. Do not fix. Write a question.
    - **Contract problem**: the contract cannot show the rule. Do not fix. Write a question.
 4. Make the smallest fix. Keep the comment above each test that quotes the rule. Write comments in Simplified Technical English.
+5. Look for the same mistake in the other tests and in the other functions of the type. Fix it there too.
+
+If the problem is about the look, read `.claude/skills/modern-css/SKILL.md` before you change CSS.
 
 ## Do not
 
@@ -49,7 +52,10 @@ A `// Rule question:` comment in the code is out of date when `rules.md` answers
 ## Checks
 
 1. Run `npm run test -- <dir>`.
-2. Run `npm run typecheck`.
+2. Run `npm run format:fix -- <dir>` and `npm run lint:check -- <dir>`.
+3. Run `npm run typecheck`.
+
+You cannot check the look with these commands. For a fix of a browser finding, write "Check again in the browser" in the table.
 
 The main session runs all checks after your report.
 

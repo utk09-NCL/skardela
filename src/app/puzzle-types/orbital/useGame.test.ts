@@ -12,7 +12,7 @@ vi.mock(import("./log"), () => ({ createMoveLog: () => onMove }));
 // The example is the rules.md example. 0° and power 5 go off the board. 92° and power 5 reach the ring.
 const puzzle = example as OrbitalPuzzle;
 
-// jsdom has no "matchMedia". This stub gives the setting "reduce motion" to the hook in "motion.ts".
+// "src/test/setup.ts" removes "matchMedia". This stub gives the setting "reduce motion" to the hook in "motion.ts".
 function stubReduceMotion(isOn: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: isOn && query === "(prefers-reduced-motion: reduce)",

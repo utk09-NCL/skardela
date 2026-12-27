@@ -79,7 +79,7 @@ function stubFrames(): (now: number) => void {
   };
 }
 
-// Steps 1 to 3 of the example: three misses. jsdom cannot tell if "reduce motion" is on,
+// Steps 1 to 3 of the example: three misses. The tests have no "matchMedia" (see "src/test/setup.ts"),
 // thus each full path shows at once.
 async function playMisses(user: ReturnType<typeof userEvent.setup>, container: HTMLElement) {
   const status = screen.getByRole("status");

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-// The media query, or "null" when the browser has no "matchMedia", for example jsdom in the tests.
+// The media query, or "null" when the browser has no "matchMedia", as in the tests. See "src/test/setup.ts".
 function mediaQuery(query: string): MediaQueryList | null {
   return typeof window.matchMedia === "function" ? window.matchMedia(query) : null;
 }

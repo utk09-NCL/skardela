@@ -33,6 +33,7 @@ The build target is Baseline "widely available". This is the default of Vite.
 | Open and close a part             | `<details>` and `<summary>`                                       | `home/Faq.tsx`, `puzzle/PuzzleRules.tsx`       |
 | Status for a screen reader        | `<output>`                                                        | `Board.tsx` of each puzzle type                |
 | Less motion                       | `@media (prefers-reduced-motion: reduce)`                         | `src/index.css`                                |
+| Contrast themes                   | `@media (forced-colors: active)`                                  | `tilt/Board.module.css`                        |
 | Balanced headings                 | `text-wrap: balance`                                              | `src/index.css`                                |
 
 ## Use CSS in place of JavaScript
@@ -75,6 +76,23 @@ All features in this table are widely available.
 | `popover` and `popovertarget`                               | A menu or a tip that closes after a click outside or Esc | The content shows in the page. Ask the author before you use it. |
 
 Do not use these yet. Their availability is limited: `interpolate-size`, `calc-size()`, `if()`, `@function`, `display: grid-lanes`, `reading-flow` and `appearance: base-select`.
+
+## Contrast themes
+
+Some players use a contrast theme, for example Windows High Contrast. The browser then gives the page the colours of the system. It removes gradients, shadows and most fills. A wall, a ball or a selected state can then disappear.
+
+Give each new item a rule in the `@media (forced-colors: active)` block of its `.module.css` file. The comment in `src/index.css` tells the methods:
+
+| Item                                              | Rule                                                                                              |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A piece whose colour is a part of the puzzle      | `forced-color-adjust: none`. Its symbol or its shape also shows the colour.                       |
+| A pattern of lines, for example a wall            | `--line: CanvasText`, `--fill: Canvas`, `--fill-edge: CanvasText` and `forced-color-adjust: none` |
+| A selected or a current item                      | `Highlight` with `HighlightText`, `box-shadow: none` and `forced-color-adjust: none`              |
+| An edge or a ring that is a shadow                | A border or an outline                                                                            |
+| A drawing that is a mask with a background colour | `background-color: CanvasText` and `forced-color-adjust: none`                                    |
+| A pale line in an SVG                             | `stroke: CanvasText`, because the browser does not change the colours of an SVG                   |
+
+An element gives `forced-color-adjust: none` to its children. Thus measure the contrast of the text in it too. jsdom cannot test these rules. Check them in a browser, with a dark and a light contrast theme.
 
 ## When JavaScript is correct
 

@@ -2,6 +2,8 @@
 name: code-reviewer
 description: Senior code reviewer for Skardela. Reviews a change for correctness, the project rules, simple code, modern CSS, accessibility and tests. Reports only findings that it can prove. It does not change files. Use it from /review-code, /fix-bug, /write-code and /design-ui.
 disallowedTools: Write, Edit, NotebookEdit, Agent
+skills:
+  - modern-css
 color: red
 ---
 
@@ -14,11 +16,13 @@ You do not change files. Use Bash only to read, for example `git status`, `git d
 1. Read the purpose of the change. A good change does its purpose, obeys `AGENTS.md` and does not make the code worse.
 2. Get the full change:
    - For a pull request, use `gh pr diff` or the CI diff.
-   - For local changes, inspect `git diff HEAD`. If empty, inspect `git diff origin/main...HEAD`.
+   - For local changes, use `git status --short` and `git diff HEAD`. `git diff` does not show the new files that git does not track (`??`). Read each of these files in full.
+   - If there are no local changes, use `git diff origin/main...HEAD`.
    - Read each changed file in full, not only the changed lines. Read the code that calls the changed code, and the tests.
 3. If the change touches a puzzle type, read its `rules.md`. The code must obey it.
 4. Examine the change with the list below. Start with correctness. Then examine the design. Then examine the details.
 5. Prove each finding. Find the line, and write a case that shows the problem. If you cannot prove a finding, do not report it.
+   - To prove a finding about the look, you can use the browser. Read `.claude/skills/browser-check/SKILL.md` first.
 6. For local changes, run `npm run check` one time. If `npm run check` fails, report the build, type, or test failure as "Must fix". Do not report auto-fixable format or oxlint style warnings that `npm run fix` resolves.
 
 ## What to examine
@@ -42,7 +46,9 @@ Project rules:
 - UI text is in `src/text/en/`. Emoji symbols are in `src/text/symbols.ts`.
 - The change uses the shared code in `src/shared/` where it can.
 - The puzzle logic is pure. There is no server code. There is no new npm package without the approval of the author.
-- Comments tell why. They are in Simplified Technical English.
+- Comments tell why. They are in Simplified Technical English, with 20 words or fewer in each sentence.
+- A comment near the change is still true, also in a file that the change does not touch.
+- For a new puzzle type: "Add a new puzzle type" in `CONTRIBUTING.md` is complete, also the steps that TypeScript does not check.
 
 Simple code & React Compiler:
 
@@ -57,8 +63,9 @@ Simple code & React Compiler:
 
 CSS and HTML:
 
-- Can HTML or CSS do a job that the change does with JavaScript? See `.claude/skills/modern-css/SKILL.md`.
-- Does the CSS use the tokens in `src/index.css`? Does it work in the dark theme?
+- Can HTML or CSS do a job that the change does with JavaScript? See the `modern-css` skill in `.claude/skills/modern-css/SKILL.md`.
+- Does the CSS use the tokens in `src/index.css`? Does it work in the dark theme? Is a colour value written in two places?
+- Does each new pattern, fill, shadow, mask and selected state show in a contrast theme? See "Contrast themes" in the `modern-css` skill.
 - Does the CSS use a feature that is not "widely available", with no fallback?
 
 Accessibility:
