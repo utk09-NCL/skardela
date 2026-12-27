@@ -1,8 +1,10 @@
+/* oxlint-disable import/max-dependencies -- this file imports the type of each puzzle folder, and the count grows with each type. */
 import type { Difficulty } from "../../shared/difficulty";
 import { puzzleIdOf, type PuzzleBase } from "../../shared/puzzle";
 import type { BurrowPuzzle } from "./burrow/puzzle";
 import type { CascadePuzzle } from "./cascade/puzzle";
 import type { ColourBinaryPuzzle } from "./colour-binary/puzzle";
+import type { DiffusePuzzle } from "./diffuse/puzzle";
 import type { GuzzlePuzzle } from "./guzzle/puzzle";
 import type { LaticsPuzzle } from "./latics/puzzle";
 import type { NumpuzPuzzle } from "./numpuz/puzzle";
@@ -25,6 +27,7 @@ export type PuzzleMap = {
   tilt: TiltPuzzle;
   burrow: BurrowPuzzle;
   cascade: CascadePuzzle;
+  diffuse: DiffusePuzzle;
 };
 
 export type PuzzleType = keyof PuzzleMap;
@@ -79,6 +82,11 @@ export const puzzleTypes: { [Type in PuzzleType]: PuzzleTypeEntry<PuzzleMap[Type
     added: "2026-12-06",
     author: "skardela",
     generator: () => import("./cascade/generator"),
+  },
+  diffuse: {
+    added: "2026-12-27",
+    author: "skardela",
+    generator: () => import("./diffuse/generator"),
   },
 };
 

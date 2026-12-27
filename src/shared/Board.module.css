@@ -166,14 +166,92 @@
     center / contain no-repeat;
 }
 
+/* The Diffuse symbols: a circle is red, a square is blue and a diamond is purple. "data-colour" gives the colour.
+   The rules key of Diffuse shows the same drawings. Each colour has its own shape, so colour is not the only signal.
+   - "colourSymbol" is the full symbol of a hexagon with a colour.
+   - "mark" is the outline of a symbol.
+   - "drop" is a full symbol with a thick ring.
+   A drawing has its own colour, or "--on-fill" on a fill. "--stroke" is the width of its lines.
+   "--symbol" is the width of the symbol in a drop. */
+.colourSymbol,
+.mark,
+.drop {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.colourSymbol,
+.drop::before {
+  background-color: var(--on-fill, var(--ink));
+}
+
+.mark {
+  border: var(--stroke, 2px) solid var(--on-fill, var(--ink));
+}
+
+.drop {
+  display: grid;
+  place-items: center;
+  border: var(--stroke, 2px) solid var(--on-fill, var(--ink));
+  border-radius: 50%;
+}
+
+.drop::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: var(--symbol, 56%);
+  aspect-ratio: 1;
+}
+
+:is(.colourSymbol, .mark, .drop)[data-colour="red"] {
+  --ink: var(--red);
+}
+
+:is(.colourSymbol, .mark, .drop)[data-colour="blue"] {
+  --ink: var(--blue);
+}
+
+:is(.colourSymbol, .mark, .drop)[data-colour="purple"] {
+  --ink: var(--purple);
+}
+
+/* ":is()" cannot have a pseudo-element, thus this rule is a list. */
+.colourSymbol,
+.mark,
+.drop::before {
+  border-radius: 10%;
+}
+
+:is(.colourSymbol, .mark)[data-colour="red"],
+.drop[data-colour="red"]::before {
+  border-radius: 50%;
+}
+
+/* The square and the diamond are smaller, so the three symbols look equally large. */
+:is(.colourSymbol, .mark)[data-colour="blue"],
+.drop[data-colour="blue"]::before {
+  scale: 0.88;
+}
+
+:is(.colourSymbol, .mark)[data-colour="purple"] {
+  rotate: 45deg;
+  scale: 0.82;
+}
+
 /* In forced colours mode (for example Windows High Contrast), the browser changes each background colour and
-   removes each gradient. Thus the monster, the mole and the lock show nothing, on the board and in the key.
-   - The monster and the mole keep their own colours. The colour of a Latics monster tells which beam can hit it.
+   removes each gradient. Thus the monster, the mole, the lock and the Diffuse symbols show nothing, on the board
+   and in the key.
+   - The monster, the mole and the Diffuse symbols keep their own colours. The colour of a Latics monster tells which
+     beam can hit it, and the colour of a Diffuse symbol tells the colour of a mark or a drop.
    - The lock has the text colour of the system.
    See the forced colours rule in "src/index.css". */
 @media (forced-colors: active) {
   .monster,
-  .mole {
+  .mole,
+  .colourSymbol,
+  .mark,
+  .drop {
     forced-color-adjust: none;
   }
 

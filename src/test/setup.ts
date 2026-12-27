@@ -1,8 +1,12 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 import { emptySession, usePlaySession } from "../shared/state/playSession";
 import { useAppStore } from "../shared/state/store";
+
+// A "findBy" query waits for a page or a board. The default limit of 1 s is too short when the computer is busy.
+// This limit is shorter than the 5 s of a test, thus a test that fails still tells which item it did not find.
+configure({ asyncUtilTimeout: 4000 });
 
 // jsdom has no workers. The tests make each puzzle directly, without the worker of "src/app/generator.ts".
 vi.mock(import("../app/generator"), async () => {

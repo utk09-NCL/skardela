@@ -11,6 +11,9 @@ import { findPuzzleProblems as findColourBinaryProblems } from "../src/app/puzzl
 import { obeysRules } from "../src/app/puzzle-types/colour-binary/rules-check";
 import { countSolutions } from "../src/app/puzzle-types/colour-binary/solver";
 import { toSquares } from "../src/app/puzzle-types/colour-binary/puzzle";
+import diffuseExample from "../src/app/puzzle-types/diffuse/examples/diffuse-0000.json";
+import { findPuzzleProblems as findDiffuseProblems } from "../src/app/puzzle-types/diffuse/puzzle";
+import { findSolutionProblems as findDiffuseSolutionProblems } from "../src/app/puzzle-types/diffuse/solver";
 import guzzleExample from "../src/app/puzzle-types/guzzle/examples/guzzle-0000.json";
 import { findPuzzleProblems as findGuzzleProblems } from "../src/app/puzzle-types/guzzle/puzzle";
 import laticsExample from "../src/app/puzzle-types/latics/examples/latics-0000.json";
@@ -64,6 +67,15 @@ const checks: {
         ? []
         : ['"start" must have exactly one answer.']),
     ],
+  },
+  diffuse: {
+    example: diffuseExample,
+    // A diffuse puzzle must also have exactly one correct placement of the drops.
+    // The search needs valid data, thus it runs only when the data has no problems.
+    findProblems: (puzzle) => {
+      const problems = findDiffuseProblems(puzzle);
+      return problems.length > 0 ? problems : findDiffuseSolutionProblems(puzzle);
+    },
   },
   guzzle: { example: guzzleExample, findProblems: findGuzzleProblems },
   latics: {

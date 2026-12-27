@@ -82,6 +82,19 @@
   width: 64%;
 }
 
+/* A mark or a drop of Diffuse in an empty hexagon. The drawings are a part of "src/shared/Board.module.css". */
+.sample:is([data-fill="mark"], [data-fill="drop"]) {
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.sample[data-fill="mark"] > span {
+  width: 60%;
+}
+
+.sample[data-fill="drop"] > span {
+  width: 76%;
+}
+
 /* A wall has the pattern of fine lines of a Latics and a Tilt wall. The edge is the edge of a Latics wall,
    so the sample shows clearly on the pill. */
 .sample[data-fill="wall"] {
@@ -160,7 +173,14 @@
     forced-color-adjust: none;
   }
 
-  .sample:is([data-fill="empty"], [data-fill="monster"], [data-fill="mole"], [data-fill="lock"]) {
+  .sample:is(
+    [data-fill="empty"],
+    [data-fill="monster"],
+    [data-fill="mole"],
+    [data-fill="lock"],
+    [data-fill="mark"],
+    [data-fill="drop"]
+  ) {
     outline: 1.5px solid CanvasText;
     outline-offset: -1.5px;
   }

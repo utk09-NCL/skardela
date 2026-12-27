@@ -37,6 +37,10 @@
   color: var(--blue);
 }
 
+.purple {
+  color: var(--purple);
+}
+
 .monster {
   color: var(--monster);
 }

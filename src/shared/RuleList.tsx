@@ -4,6 +4,7 @@ import styles from "./RuleList.module.css";
 // The fill of a small sample square. "empty" is an outline only. "water" is the water of Latics.
 // "monster" is an empty square with the Latics monster, as on the board. "wall" is a Latics or a Tilt wall.
 // "mole" is a found mole of Burrow, as on the board. "lock" is the lock of a locked Cascade switch.
+// "mark" and "drop" are a mark and a drop of Diffuse, as on the board. "colour" gives their colour.
 type SampleFill =
   | "green"
   | "yellow"
@@ -14,17 +15,28 @@ type SampleFill =
   | "monster"
   | "wall"
   | "mole"
-  | "lock";
+  | "lock"
+  | "mark"
+  | "drop";
 
-// The drawing of a sample that is not a symbol: the Latics monster, the Burrow mole and the Cascade lock.
+// The drawing of a sample that is not a symbol: the Latics monster, the Burrow mole, the Cascade lock,
+// and the mark and the drop of Diffuse.
 const drawings: Partial<Record<SampleFill, string>> = {
   monster: board.monster,
   mole: board.mole,
   lock: board.lock,
+  mark: board.mark,
+  drop: board.drop,
 };
 
 // A sample shows the colour and the symbol of a game square. "isGiven" adds the dot of a given square.
-type Sample = { fill: SampleFill; symbol: string; isGiven?: boolean };
+// "colour" is the colour of a drawing that has more than one colour.
+type Sample = {
+  fill: SampleFill;
+  symbol: string;
+  isGiven?: boolean;
+  colour?: "red" | "blue" | "purple";
+};
 
 // A part of a rule: a text, or a symbol in a colour, for example a red "●".
 // The text next to the symbol says the colour too, so a screen reader does not read the symbol.
@@ -49,7 +61,7 @@ function SampleSquare({ sample }: { sample: Sample }) {
       {drawings[sample.fill] === undefined ? (
         sample.symbol
       ) : (
-        <span className={drawings[sample.fill]} />
+        <span className={drawings[sample.fill]} data-colour={sample.colour} />
       )}
     </span>
   );

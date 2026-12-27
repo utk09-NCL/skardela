@@ -17,6 +17,13 @@ export const symbols = {
     B: "■",
     ".": "",
   },
+  diffuse: {
+    // After a spread, a mark shows if its hexagon has the colour of the mark.
+    match: "✓",
+    noMatch: "✗",
+    // The late drop on hard spreads one turn after the other drops.
+    late: "+1",
+  },
   guzzle: {
     correct: "✓",
     present: "↔",

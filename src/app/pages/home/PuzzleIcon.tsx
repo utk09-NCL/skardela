@@ -63,6 +63,26 @@ const drawings: { [Type in PuzzleType]: ReactNode } = {
       <rect className={styles.red} x="13" y="13" width="8" height="8" rx="2" fill="currentColor" />
     </>
   ),
+  // A red, a blue and a purple hexagon. The purple hexagon is next to the two others.
+  diffuse: (
+    <>
+      <path
+        className={styles.red}
+        d="M7.3 3 L11.6 5.5 V10.5 L7.3 13 L3 10.5 V5.5 Z"
+        fill="currentColor"
+      />
+      <path
+        className={styles.blue}
+        d="M16.7 3 L21 5.5 V10.5 L16.7 13 L12.4 10.5 V5.5 Z"
+        fill="currentColor"
+      />
+      <path
+        className={styles.purple}
+        d="M12 11.2 L16.3 13.7 V18.7 L12 21.2 L7.7 18.7 V13.7 Z"
+        fill="currentColor"
+      />
+    </>
+  ),
   // Four squares around the centre letter, where the words cross.
   guzzle: (
     <>

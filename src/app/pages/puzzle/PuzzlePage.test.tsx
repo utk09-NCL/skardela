@@ -1,4 +1,5 @@
 /* oxlint-disable import/max-dependencies -- the tests need the router, the store, the text, the page and an example puzzle. */
+/* oxlint-disable max-lines -- one file holds all tests of the page. The tests of the rules key grow with each type. */
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter } from "react-router";
@@ -294,5 +295,17 @@ describe("puzzle page rules", () => {
     renderAt("/puzzles/cascade-easy-1");
     const key = await screen.findByRole("list", { name: page.keyLabel });
     expect(key.querySelector('[data-fill="lock"] > span')).not.toBeNull();
+  });
+});
+
+describe("puzzle page rules key of diffuse", () => {
+  // The key of Diffuse draws a mark of each colour and a drop as on the board.
+  it("shows the mark and the drop drawings in the key of diffuse", async () => {
+    renderAt("/puzzles/diffuse-easy-1");
+    const key = await screen.findByRole("list", { name: page.keyLabel });
+    for (const colour of ["red", "blue", "purple"]) {
+      expect(key.querySelector(`[data-fill="mark"] > [data-colour="${colour}"]`)).not.toBeNull();
+    }
+    expect(key.querySelector('[data-fill="drop"] > [data-colour="red"]')).not.toBeNull();
   });
 });

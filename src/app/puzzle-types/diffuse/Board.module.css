@@ -1,0 +1,253 @@
+/* The base of the stage, the status line and the buttons are in "src/shared/Board.module.css".
+   The drawings of the marks, the colours and the drops are there too, because the rules key shows them.
+   This file sets what is special to Diffuse: the hexagons, their fill, the wall and the keys of the drops. */
+
+/* "--size" is the number of hexagons in a row. Each second row is half a hexagon to the right,
+   thus the board is half a hexagon wider than a row. "--unit" is the width of one hexagon with its gap. */
+.board {
+  --unit: calc(100cqi / (var(--size) + 0.5));
+  /* A hexagon with a corner at the top. Its height is its width × 2 / √3, thus × 1.1547. */
+  --hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  width: min(100%, calc((var(--size) + 0.5) * 3.75rem));
+  container-type: inline-size;
+}
+
+/* The corners of a row go between the corners of the row above: a quarter of the height of a hexagon. */
+.row {
+  display: flex;
+}
+
+.row:nth-child(even) {
+  margin-inline-start: calc(var(--unit) / 2);
+}
+
+.row + .row {
+  margin-block-start: calc(var(--unit) * -0.2887);
+}
+
+/* The box of a cell covers a part of the rows above and below it. Thus only the hexagon in it gets a click. */
+.cell {
+  position: relative;
+  display: grid;
+  width: var(--unit);
+  aspect-ratio: 0.866;
+  pointer-events: none;
+}
+
+/* Each hexagon has four layers. Each layer is a hexagon in the layer before it:
+   the ring of the selected hexagon, a line in the colour of the stage, the edge and the fill.
+   "--step" is the space from the edge of the cell. A negative space goes out of the cell.
+   The space above and below is × 1.1547, thus the space is the same on each side of the hexagon. */
+.cell[data-selected="true"]::before,
+.hexagon,
+.hexagon::before,
+.hexagon::after {
+  clip-path: var(--hexagon);
+}
+
+.cell[data-selected="true"]::before,
+.hexagon::before,
+.hexagon::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--step) * 1.1547) var(--step);
+}
+
+/* The selected hexagon has a thick outline. It is in the gap around the hexagon, on the stage,
+   so it shows clearly also around a red hexagon. The hexagon with the focus is always the selected hexagon,
+   thus this outline is also the focus ring. */
+.cell[data-selected="true"]::before {
+  --step: -1.5px;
+  background-color: var(--ring);
+}
+
+.hexagon {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  margin: calc(1.5px * 1.1547) 1.5px;
+  background-color: var(--stage);
+  color: var(--on-fill, var(--text-h));
+  pointer-events: auto;
+}
+
+.hexagon:focus-visible {
+  outline: none;
+}
+
+.hexagon::before {
+  --step: 1px;
+  background-color: var(--fill-edge, var(--line));
+}
+
+.hexagon::after {
+  --step: 2.5px;
+  background-color: var(--fill, var(--surface));
+  transition: background-color 150ms ease;
+}
+
+.hexagon:hover::before {
+  background-color: var(--text-h);
+}
+
+/* A wall has a pattern of fine lines, so the colour is not the only signal. It is the same as a Latics wall. */
+.hexagon[data-wall="true"]::after {
+  background-image: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 6px);
+}
+
+/* The fill of a hexagon with a colour. Its symbol also shows the colour, so the colour is not the only signal. */
+.hexagon[data-colour="red"] {
+  --fill: var(--red);
+  --fill-edge: var(--red-edge);
+  --on-fill: var(--on-colour);
+}
+
+.hexagon[data-colour="blue"] {
+  --fill: var(--blue);
+  --fill-edge: var(--blue-edge);
+  --on-fill: var(--on-colour);
+}
+
+.hexagon[data-colour="purple"] {
+  --fill: var(--purple);
+  --fill-edge: var(--purple-edge);
+  --on-fill: var(--on-colour);
+}
+
+/* The items in a hexagon are in one column of three rows, on top of the fill. The mark, the drop and the symbol of
+   a colour are in the middle row. In a marked hexagon, the symbol of the colour is small, in the row above. */
+.colour,
+.mark,
+.drop,
+.badge {
+  z-index: 1;
+  grid-row: 2;
+}
+
+.colour {
+  width: calc(var(--unit) * 0.34);
+}
+
+.colour[data-small="true"] {
+  grid-row: 1;
+  align-self: end;
+  width: calc(var(--unit) * 0.19);
+  margin-block-end: calc(var(--unit) * 0.04);
+}
+
+.mark {
+  --stroke: max(1.5px, calc(var(--unit) * 0.045));
+  width: calc(var(--unit) * 0.32);
+}
+
+.drop {
+  --stroke: calc(var(--unit) * 0.07);
+  width: calc(var(--unit) * 0.62);
+}
+
+/* The late drop is smaller, and "+1" is directly under it. The two items are together in the middle. */
+.hexagon[data-late="true"] {
+  grid-template-rows: 0 auto auto;
+  align-content: center;
+}
+
+.hexagon[data-late="true"] .drop {
+  width: calc(var(--unit) * 0.5);
+}
+
+/* On hard, the number of a red drop is on its circle. The circle is larger, so the number is easy to read.
+   The number is white on the red circle. On a hexagon with a colour, the circle is white, and the number has
+   the colour of the hexagon. */
+:is(.drop, .keyDrop):has(.number) {
+  --symbol: 88%;
+}
+
+.drop:has(.number) {
+  --stroke: calc(var(--unit) * 0.055);
+}
+
+/* The number and the circle are in the same grid cell, so the number is in the middle of the circle. */
+.number {
+  grid-area: 1 / 1;
+  color: var(--fill, var(--on-colour));
+  font-size: calc(var(--unit) * 0.3);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.keyDrop .number {
+  font-size: 0.8125rem;
+}
+
+/* ✓ or ✗ under a mark, and "+1" under the late drop. */
+.badge {
+  grid-row: 3;
+  font-size: calc(var(--unit) * 0.3);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The keys of the drops, in one row. They are in a fieldset, thus the first lines remove its default styles. */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.875rem;
+}
+
+.keyDrop {
+  --stroke: 3px;
+  width: 1.625rem;
+}
+
+/* "+1" on the key of the late drop. */
+.late {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.action {
+  min-width: 6.5rem;
+}
+
+.key:focus-visible,
+.action:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* The status line is red after a wrong spread. The text says it too, so colour is not the only signal. */
+.status[data-wrong="true"] {
+  color: var(--danger);
+}
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill and pattern.
+   See the forced colours rule in "src/index.css".
+   - A hexagon with a colour keeps its colours. Its symbol also shows the colour.
+   - An empty hexagon and the wall pattern have the text colour and the background colour of the system.
+   - The outline of the selected hexagon has the selection colour of the system. */
+@media (forced-colors: active) {
+  .cell {
+    --stage: Canvas;
+    --surface: Canvas;
+    --line: CanvasText;
+    --text-h: CanvasText;
+    --ring: Highlight;
+    forced-color-adjust: none;
+  }
+}

@@ -58,6 +58,9 @@
 
   --red: #c8322c;
   --blue: #2f6fdc;
+  /* The purple of Diffuse, where red and blue meet. White on it has 5.1:1. It has 5:1 (light) and 3.5:1 (dark)
+     on "--surface". */
+  --purple: #9a48c8;
   --on-colour: #ffffff;
   /* The guzzle squares use green and yellow. Yellow needs dark text for contrast. */
   --green: #2e7d32;
@@ -66,6 +69,7 @@
   /* A darker edge for each square colour. It keeps the square clear on a light page. */
   --red-edge: color-mix(in srgb, var(--red) 75%, #000000);
   --blue-edge: color-mix(in srgb, var(--blue) 75%, #000000);
+  --purple-edge: color-mix(in srgb, var(--purple) 75%, #000000);
   --green-edge: color-mix(in srgb, var(--green) 75%, #000000);
   --yellow-edge: color-mix(in srgb, var(--yellow) 70%, #000000);
   /* The ring for a selected square, a hint and the keyboard focus on a board. It is orange, as in the design.

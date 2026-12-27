@@ -164,7 +164,8 @@ describe("home page new puzzle types", () => {
 
   it("has no filter chips when no puzzle type is new", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date(2026, 11, 31, 12));
+    // This date is years after the last puzzle type, so a new puzzle type does not change this test.
+    vi.setSystemTime(new Date(2030, 0, 31, 12));
     await renderHome();
     expect(screen.queryByRole("group", { name: home.today.filtersLabel })).toBeNull();
     expect(within(cardOf(text.tilt.name)).queryByText(home.today.newTag)).toBeNull();

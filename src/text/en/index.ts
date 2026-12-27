@@ -4,6 +4,7 @@ import { app } from "./app";
 import { burrow } from "./burrow";
 import { cascade } from "./cascade";
 import { colourBinary } from "./colour-binary";
+import { diffuse } from "./diffuse";
 import { guzzle } from "./guzzle";
 import { home } from "./home";
 import { latics } from "./latics";
@@ -25,6 +26,7 @@ export const text = {
   burrow,
   cascade,
   "colour-binary": colourBinary,
+  diffuse,
   guzzle,
   latics,
   numpuz,
