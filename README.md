@@ -16,6 +16,7 @@ Each puzzle type has its rules in `rules.md` in its folder.
 | Cascade       | [src/app/puzzle-types/cascade/rules.md](src/app/puzzle-types/cascade/rules.md)             |
 | Colour Binary | [src/app/puzzle-types/colour-binary/rules.md](src/app/puzzle-types/colour-binary/rules.md) |
 | Diffuse       | [src/app/puzzle-types/diffuse/rules.md](src/app/puzzle-types/diffuse/rules.md)             |
+| Gears         | [src/app/puzzle-types/gears/rules.md](src/app/puzzle-types/gears/rules.md)                 |
 | Guzzle        | [src/app/puzzle-types/guzzle/rules.md](src/app/puzzle-types/guzzle/rules.md)               |
 | Latics        | [src/app/puzzle-types/latics/rules.md](src/app/puzzle-types/latics/rules.md)               |
 | Numpuz        | [src/app/puzzle-types/numpuz/rules.md](src/app/puzzle-types/numpuz/rules.md)               |

@@ -1,0 +1,169 @@
+/* The base of the stage, the status line and the buttons are in "src/shared/Board.module.css".
+   The drawings of a gear, of a badge and of an empty peg are there too, because the rules key shows them.
+   This file sets what is special to Gears: the places of the items and of the badges, the numbers and the gear keys. */
+
+.board {
+  width: min(100%, 30rem);
+}
+
+/* "--size" is the width of the board in units, and "--unit" is the size of one unit. The board has 2 more units on
+   each side, because the teeth and the outline of a gear at the edge go out of the board. */
+.items {
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+/* An item is a round button with its centre at "--x" and "--y". All parts of an item are in the same grid cell,
+   so each part is in the middle. A part can be larger than the button, for example the teeth.
+   An empty peg has a radius of 6.5 units. Two pegs are 15 units or more apart, thus a peg never covers the button
+   of a different empty peg. */
+.item {
+  --unit: calc(100cqi / (var(--size) + 4));
+  --r: calc(var(--radius, 6.5) * var(--unit));
+  /* The radius of the plate, as in the drawing of the gear. */
+  --plate: calc(min(var(--radius, 6.5) * 0.4, 5.2) * var(--unit));
+  position: absolute;
+  inset-block-start: calc((var(--y) + 2) * var(--unit) - var(--r));
+  inset-inline-start: calc((var(--x) + 2) * var(--unit) - var(--r));
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 1;
+  isolation: isolate;
+}
+
+.item > * {
+  grid-area: 1 / 1;
+}
+
+/* An empty peg is on top of each gear, because a gear can cover it. The selected gear is on top of the other gears,
+   so its outline shows. */
+.item[aria-pressed="true"] {
+  z-index: 1;
+}
+
+.item[data-empty="true"] {
+  z-index: 2;
+}
+
+/* The selected item has a thick outline. The item with the focus is always the selected item,
+   thus this outline is also the focus ring. The teeth go 0.9 units out of the button. */
+.item:is([aria-pressed="true"], :focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: calc(var(--unit) * 0.9 + 1px);
+}
+
+/* The dot of an empty peg is smaller than its button, thus its outline is in the button. The button has the colour of
+   the stage, so the outline shows clearly also on a gear that covers the peg. */
+.item[data-empty="true"]:is([aria-pressed="true"], :focus-visible) {
+  background-color: var(--stage);
+  outline-offset: calc(var(--unit) * -1.3);
+}
+
+/* During a turn, all gears start and stop together. After the turn, there is no transition, thus the marks go back to
+   their start at once. */
+.items[data-turning="true"] .gear {
+  transition: rotate var(--turn-time) ease-in-out;
+}
+
+/* The number of teeth, on the plate of the gear. */
+.teeth {
+  z-index: 1;
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: calc(var(--unit) * 6);
+}
+
+/* The letter of the peg, on the gear above the plate. */
+.letter {
+  color: var(--on-colour);
+  font-size: calc(var(--unit) * 4.4);
+  translate: 0 calc(var(--plate) * -1 - var(--unit) * 2.6);
+}
+
+/* A badge is next to the plate, at the hour "--at". */
+.badge {
+  --angle: calc(var(--at) * 30deg);
+  --distance: calc(var(--plate) + var(--unit) * 3.6);
+  translate: calc(sin(var(--angle)) * var(--distance))
+    calc(cos(var(--angle)) * -1 * var(--distance));
+}
+
+.badge[data-badge="correct"] {
+  background-color: var(--success);
+  color: var(--surface);
+}
+
+.badge[data-badge="wrong"] {
+  background-color: var(--danger);
+  color: var(--on-danger);
+}
+
+/* The keys of the gears, in one row. They are in a fieldset, thus the first lines remove its default styles. */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.875rem;
+}
+
+/* The drawings on the keys have the same scale, so the sizes of the gears are easy to compare. */
+.keyGear {
+  --unit: 0.055rem;
+}
+
+.count {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.action {
+  min-width: 6.5rem;
+}
+
+.key:focus-visible,
+.action:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* The status line is red after a wrong turn. The text says it too, so colour is not the only signal. */
+.status[data-wrong="true"] {
+  color: var(--danger);
+}
+
+/* In forced colours mode (for example Windows High Contrast), the browser removes each fill and gradient.
+   See the forced colours rule in "src/index.css". Each item uses the text colour and the background colour of the
+   system. The outline of the selected item has the selection colour of the system.
+   The symbol of a badge tells the result, so ✓ and ✗ have the same colours. */
+@media (forced-colors: active) {
+  .item {
+    --stage: Canvas;
+    --surface: Canvas;
+    --text-h: CanvasText;
+    --on-colour: Canvas;
+    --ring: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .badge[data-badge] {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}

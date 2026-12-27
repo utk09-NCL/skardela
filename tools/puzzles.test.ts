@@ -14,6 +14,9 @@ import { toSquares } from "../src/app/puzzle-types/colour-binary/puzzle";
 import diffuseExample from "../src/app/puzzle-types/diffuse/examples/diffuse-0000.json";
 import { findPuzzleProblems as findDiffuseProblems } from "../src/app/puzzle-types/diffuse/puzzle";
 import { findSolutionProblems as findDiffuseSolutionProblems } from "../src/app/puzzle-types/diffuse/solver";
+import gearsExample from "../src/app/puzzle-types/gears/examples/gears-0000.json";
+import { findPuzzleProblems as findGearsProblems } from "../src/app/puzzle-types/gears/puzzle";
+import { findSolutionProblems as findGearsSolutionProblems } from "../src/app/puzzle-types/gears/solver";
 import guzzleExample from "../src/app/puzzle-types/guzzle/examples/guzzle-0000.json";
 import { findPuzzleProblems as findGuzzleProblems } from "../src/app/puzzle-types/guzzle/puzzle";
 import laticsExample from "../src/app/puzzle-types/latics/examples/latics-0000.json";
@@ -75,6 +78,15 @@ const checks: {
     findProblems: (puzzle) => {
       const problems = findDiffuseProblems(puzzle);
       return problems.length > 0 ? problems : findDiffuseSolutionProblems(puzzle);
+    },
+  },
+  gears: {
+    example: gearsExample,
+    // A gears puzzle must also have exactly one correct placement, and enough placements that turn all marked gears.
+    // The search needs valid data, thus it runs only when the data has no problems.
+    findProblems: (puzzle) => {
+      const problems = findGearsProblems(puzzle);
+      return problems.length > 0 ? problems : findGearsSolutionProblems(puzzle);
     },
   },
   guzzle: { example: guzzleExample, findProblems: findGuzzleProblems },

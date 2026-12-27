@@ -95,6 +95,23 @@
   width: 76%;
 }
 
+/* A gear of 8 teeth, a badge and an empty peg of Gears, with no square, because they are round items on the board.
+   The drawings are a part of "src/shared/Board.module.css". A gear is 21.8 units wide, a badge is 7 units wide and
+   a peg is 9.4 units wide. */
+.sample:is([data-fill="gear"], [data-fill="badge"], [data-fill="peg"]) {
+  --teeth: 8;
+  --unit: calc(100cqi / 21.8);
+  container-type: inline-size;
+}
+
+.sample[data-fill="badge"] {
+  --unit: calc(100cqi / 7);
+}
+
+.sample[data-fill="peg"] {
+  --unit: calc(100cqi / 9.4);
+}
+
 /* A wall has the pattern of fine lines of a Latics and a Tilt wall. The edge is the edge of a Latics wall,
    so the sample shows clearly on the pill. */
 .sample[data-fill="wall"] {

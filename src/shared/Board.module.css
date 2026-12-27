@@ -239,12 +239,126 @@
   scale: 0.82;
 }
 
+/* A gear of Gears: a disc with teeth, and a plate in its middle. The rules key of Gears shows the same drawing.
+   "--unit" is the size of one unit of the board, and "--teeth" is the number of teeth. The radius of a gear is
+   1.25 units for each tooth. Two gears touch at this radius. A tooth goes 0.9 units out of it, and a gap goes
+   1.3 units into it. Thus the teeth of two gears that touch fit together.
+   The plate has space for the number of teeth: one digit for 8 teeth, and two digits for 12 and 16 teeth.
+   A marked gear has no special attribute. "data-gear" gives a different type: the handle gear ("handle")
+   or a gear of the tray ("peg"). "--phase" turns only the teeth. "--turn" turns the full gear. */
+.gear {
+  --pitch: calc(360deg / var(--teeth));
+  --plate: calc(min(var(--teeth) * 0.5, 5.2) * var(--unit));
+  --body: var(--text-muted);
+  display: grid;
+  grid-template: 100% / 100%;
+  justify-items: center;
+  width: calc((var(--teeth) * 2.5 + 1.8) * var(--unit));
+  aspect-ratio: 1;
+  color: var(--surface);
+  rotate: var(--turn, 0deg);
+}
+
+.gear[data-gear="handle"] {
+  --body: var(--accent);
+}
+
+.gear[data-gear="peg"] {
+  --body: var(--blue);
+}
+
+.gear::before,
+.gear::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.gear::before {
+  width: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle closest-side,
+      currentColor calc(var(--plate) - 0.5px),
+      var(--body) var(--plate) calc(100% - var(--unit) * 2.2 - 0.5px),
+      transparent calc(100% - var(--unit) * 2.2)
+    ),
+    repeating-conic-gradient(
+      from calc(var(--pitch) * -0.23),
+      var(--body) 0 calc(var(--pitch) * 0.46),
+      transparent calc(var(--pitch) * 0.46 + 0.5deg) calc(var(--pitch) - 0.5deg),
+      var(--body) var(--pitch)
+    );
+  rotate: var(--phase, 0deg);
+}
+
+/* The mark of a marked gear: a thick line from the centre to the edge, at the hour "--hour". It has the colour of
+   the plate, so the two look like the hand of a clock. */
+.gear::after {
+  z-index: 1;
+  width: calc(var(--unit) * 2.6);
+  height: 50%;
+  background-color: currentColor;
+  transform-origin: 50% 100%;
+  rotate: calc(var(--hour, 12) * 30deg);
+}
+
+/* The handle of the handle gear: a wide arm with a round end and a pin. It does not point to an hour at the start,
+   so it does not look like a mark. */
+.gear[data-gear="handle"]::after {
+  --pin: calc(var(--unit) * 2.4);
+  width: calc(var(--pin) * 2);
+  height: calc(50% - var(--unit) * 2);
+  align-self: start;
+  margin-block-start: calc(var(--unit) * 2);
+  border-radius: var(--pin);
+  background: radial-gradient(
+    circle at 50% var(--pin),
+    var(--body) calc(var(--unit) * 1.1),
+    currentColor calc(var(--unit) * 1.1 + 0.5px)
+  );
+  rotate: 45deg;
+}
+
+.gear[data-gear="peg"]::after {
+  content: none;
+}
+
+/* An empty peg of Gears: a dark dot with its letter. It has an edge in the colour of the stage, so it shows clearly
+   on a gear that covers it. The rules key of Gears shows the same drawing. "--unit" is the size of one unit. */
+.peg {
+  display: grid;
+  place-items: center;
+  width: calc(var(--unit) * 9.4);
+  aspect-ratio: 1;
+  border: calc(var(--unit) * 0.5) solid var(--stage);
+  border-radius: 50%;
+  background-color: var(--text-h);
+  color: var(--surface);
+  font-size: calc(var(--unit) * 5.6);
+}
+
+/* A badge of a marked gear of Gears: a small round disc with a symbol, for example ↻. The rules key of Gears shows
+   the same drawing. "--unit" is the size of one unit. */
+.gearBadge {
+  display: grid;
+  place-items: center;
+  width: calc(var(--unit) * 7);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text-h);
+  font-size: calc(var(--unit) * 5.4);
+}
+
 /* In forced colours mode (for example Windows High Contrast), the browser changes each background colour and
    removes each gradient. Thus the monster, the mole, the lock and the Diffuse symbols show nothing, on the board
    and in the key.
    - The monster, the mole and the Diffuse symbols keep their own colours. The colour of a Latics monster tells which
      beam can hit it, and the colour of a Diffuse symbol tells the colour of a mark or a drop.
    - The lock has the text colour of the system.
+   - A gear, a badge and an empty peg of Gears have the text colour and the background colour of the system.
+     A badge also has an edge, so it shows on the gear.
    See the forced colours rule in "src/index.css". */
 @media (forced-colors: active) {
   .monster,
@@ -258,6 +372,26 @@
   .lock {
     forced-color-adjust: none;
     background-color: CanvasText;
+  }
+
+  .gear,
+  .gear[data-gear] {
+    --body: CanvasText;
+    --surface: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .peg,
+  .gearBadge {
+    --stage: Canvas;
+    --surface: Canvas;
+    --text-h: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .gearBadge {
+    border: 1.5px solid Canvas;
+    outline: 1px solid CanvasText;
   }
 }
 

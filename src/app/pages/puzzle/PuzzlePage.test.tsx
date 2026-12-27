@@ -309,3 +309,16 @@ describe("puzzle page rules key of diffuse", () => {
     expect(key.querySelector('[data-fill="drop"] > [data-colour="red"]')).not.toBeNull();
   });
 });
+
+describe("puzzle page rules key of gears", () => {
+  // The key of Gears draws two marks, the ↻ badge and an empty peg as on the board.
+  it("shows the gear, the badge and the peg drawings in the key of gears", async () => {
+    renderAt("/puzzles/gears-easy-1");
+    const key = await screen.findByRole("list", { name: page.keyLabel });
+    const gears = key.querySelectorAll<HTMLElement>('[data-fill="gear"] > span');
+    const hours = [...gears].map((gear) => gear.style.getPropertyValue("--hour"));
+    expect(hours).toEqual(["12", "8"]);
+    expect(key.querySelector('[data-fill="badge"] > span')).toHaveTextContent("↻");
+    expect(key.querySelector('[data-fill="peg"] > span')).toHaveTextContent("A");
+  });
+});

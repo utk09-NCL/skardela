@@ -24,6 +24,15 @@ export const symbols = {
     // The late drop on hard spreads one turn after the other drops.
     late: "+1",
   },
+  gears: {
+    // After a turn, a marked gear shows if its mark is correct.
+    correct: "✓",
+    wrong: "✗",
+    // The marked gear of hard that must turn clockwise.
+    clockwise: "↻",
+    // The key of a gear shows how many gears are in the tray, for example "×2".
+    times: "×",
+  },
   guzzle: {
     correct: "✓",
     present: "↔",

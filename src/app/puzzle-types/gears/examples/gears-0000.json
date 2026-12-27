@@ -1,0 +1,21 @@
+{
+  "id": "gears-0000",
+  "type": "gears",
+  "difficulty": "easy",
+  "author": "skardela",
+  "license": "CC-BY-4.0",
+  "handle": { "x": 65, "y": 55, "teeth": 8 },
+  "marked": [
+    { "x": 20, "y": 15, "teeth": 12, "mark": 8 },
+    { "x": 22, "y": 54, "teeth": 16, "mark": 6 }
+  ],
+  "pegs": [
+    { "x": 45, "y": 15 },
+    { "x": 60, "y": 15 },
+    { "x": 40, "y": 30 },
+    { "x": 65, "y": 30 },
+    { "x": 50, "y": 75 },
+    { "x": 65, "y": 75 }
+  ],
+  "tray": [8, 12]
+}

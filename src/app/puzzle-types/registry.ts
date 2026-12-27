@@ -5,6 +5,7 @@ import type { BurrowPuzzle } from "./burrow/puzzle";
 import type { CascadePuzzle } from "./cascade/puzzle";
 import type { ColourBinaryPuzzle } from "./colour-binary/puzzle";
 import type { DiffusePuzzle } from "./diffuse/puzzle";
+import type { GearsPuzzle } from "./gears/puzzle";
 import type { GuzzlePuzzle } from "./guzzle/puzzle";
 import type { LaticsPuzzle } from "./latics/puzzle";
 import type { NumpuzPuzzle } from "./numpuz/puzzle";
@@ -28,6 +29,7 @@ export type PuzzleMap = {
   burrow: BurrowPuzzle;
   cascade: CascadePuzzle;
   diffuse: DiffusePuzzle;
+  gears: GearsPuzzle;
 };
 
 export type PuzzleType = keyof PuzzleMap;
@@ -87,6 +89,11 @@ export const puzzleTypes: { [Type in PuzzleType]: PuzzleTypeEntry<PuzzleMap[Type
     added: "2026-12-27",
     author: "skardela",
     generator: () => import("./diffuse/generator"),
+  },
+  gears: {
+    added: "2026-12-27",
+    author: "skardela",
+    generator: () => import("./gears/generator"),
   },
 };
 

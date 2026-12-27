@@ -83,6 +83,56 @@ const drawings: { [Type in PuzzleType]: ReactNode } = {
       />
     </>
   ),
+  // A small gear that turns a large gear. The large gear has a mark at the top.
+  gears: (
+    <>
+      <circle
+        className={styles.ink}
+        cx="14.5"
+        cy="14.5"
+        r="6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <circle
+        className={styles.ink}
+        cx="14.5"
+        cy="14.5"
+        r="7.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeDasharray="1.99 1.99"
+      />
+      <path
+        className={styles.red}
+        d="M14.5 14.5 V9.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <circle
+        className={styles.accent}
+        cx="5.4"
+        cy="5.4"
+        r="2.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <circle
+        className={styles.accent}
+        cx="5.4"
+        cy="5.4"
+        r="4.1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeDasharray="1.61 1.61"
+      />
+    </>
+  ),
   // Four squares around the centre letter, where the words cross.
   guzzle: (
     <>

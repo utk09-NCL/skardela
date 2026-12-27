@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import board from "./Board.module.css";
 import styles from "./RuleList.module.css";
 
@@ -5,6 +6,8 @@ import styles from "./RuleList.module.css";
 // "monster" is an empty square with the Latics monster, as on the board. "wall" is a Latics or a Tilt wall.
 // "mole" is a found mole of Burrow, as on the board. "lock" is the lock of a locked Cascade switch.
 // "mark" and "drop" are a mark and a drop of Diffuse, as on the board. "colour" gives their colour.
+// "gear" is a marked gear of Gears, and "hour" gives the hour of its mark. "badge" is a badge of a marked gear with
+// its symbol, and "peg" is an empty peg with its letter.
 type SampleFill =
   | "green"
   | "yellow"
@@ -17,26 +20,38 @@ type SampleFill =
   | "mole"
   | "lock"
   | "mark"
-  | "drop";
+  | "drop"
+  | "gear"
+  | "badge"
+  | "peg";
 
 // The drawing of a sample that is not a symbol: the Latics monster, the Burrow mole, the Cascade lock,
-// and the mark and the drop of Diffuse.
+// the mark and the drop of Diffuse, and the gear, the badge and the peg of Gears. The badge and the peg show their
+// symbol on the drawing.
 const drawings: Partial<Record<SampleFill, string>> = {
   monster: board.monster,
   mole: board.mole,
   lock: board.lock,
   mark: board.mark,
   drop: board.drop,
+  gear: board.gear,
+  badge: board.gearBadge,
+  peg: board.peg,
 };
 
 // A sample shows the colour and the symbol of a game square. "isGiven" adds the dot of a given square.
 // "colour" is the colour of a drawing that has more than one colour.
+// "hour" is the hour of the mark of a gear, from 1 to 12.
 type Sample = {
   fill: SampleFill;
   symbol: string;
   isGiven?: boolean;
   colour?: "red" | "blue" | "purple";
+  hour?: number;
 };
+
+// "--hour" is the hour of the mark of a gear, for the CSS of the drawing.
+type DrawingStyle = CSSProperties & { "--hour": number };
 
 // A part of a rule: a text, or a symbol in a colour, for example a red "●".
 // The text next to the symbol says the colour too, so a screen reader does not read the symbol.
@@ -51,6 +66,8 @@ export type Rule = string | { text: string; sample: Sample } | { parts: readonly
 export type KeyItem = { text: string; sample: Sample };
 
 function SampleSquare({ sample }: { sample: Sample }) {
+  const style: DrawingStyle | undefined =
+    sample.hour === undefined ? undefined : { "--hour": sample.hour };
   return (
     <span
       className={styles.sample}
@@ -61,7 +78,9 @@ function SampleSquare({ sample }: { sample: Sample }) {
       {drawings[sample.fill] === undefined ? (
         sample.symbol
       ) : (
-        <span className={drawings[sample.fill]} data-colour={sample.colour} />
+        <span className={drawings[sample.fill]} data-colour={sample.colour} style={style}>
+          {sample.symbol}
+        </span>
       )}
     </span>
   );
